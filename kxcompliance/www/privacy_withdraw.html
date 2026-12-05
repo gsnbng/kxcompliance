@@ -1,0 +1,44 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div style="max-width: 640px; margin: 0 auto; line-height: 1.6">
+	<h3>{{ _("Withdraw consent") }}</h3>
+	{% if consent %}
+	<div id="dpdp-withdraw">
+		<p>{{ _("Dear {0},").format(consent.principal_name) }}</p>
+		<p>
+			{{ _("On {0} you agreed that {1} may use your personal data for:").format(consent.given_on, consent.fiduciary) }}
+			<strong>{{ consent.purpose }}</strong>.
+			<a href="{{ consent.notice_url }}">{{ _("Read the notice") }}</a>
+		</p>
+		<p>{{ _("Withdrawing stops this use from now on. It does not undo what was done before.") }}</p>
+		<button class="btn btn-primary" id="dpdp-withdraw-button">{{ _("Withdraw my consent") }}</button>
+	</div>
+	{% else %}
+	<p>{{ _("This link is not valid, or the consent has already been withdrawn.") }}</p>
+	{% endif %}
+</div>
+{% endblock %}
+
+{% block script %}
+{% if consent %}
+<script>
+	document.getElementById("dpdp-withdraw-button").addEventListener("click", (event) => {
+		event.target.disabled = true;
+		frappe.call({
+			method: "kxcompliance.dpdpa.consent.withdraw_by_key",
+			args: { key: {{ key | tojson }} },
+			callback: (r) => {
+				const done = document.createElement("p");
+				done.className = "alert alert-success";
+				done.textContent = r.message;
+				document.getElementById("dpdp-withdraw").replaceChildren(done);
+			},
+			error: () => {
+				event.target.disabled = false;
+			},
+		});
+	});
+</script>
+{% endif %}
+{% endblock %}

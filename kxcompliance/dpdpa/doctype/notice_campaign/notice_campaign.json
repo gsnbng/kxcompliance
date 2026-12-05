@@ -1,0 +1,157 @@
+{
+ "actions": [],
+ "autoname": "field:campaign_name",
+ "creation": "2026-12-05 18:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "campaign_name",
+  "privacy_notice",
+  "status",
+  "column_break_campaign",
+  "source_doctype",
+  "email_field",
+  "created_before",
+  "counts_section",
+  "recipients",
+  "sent",
+  "column_break_counts",
+  "no_email",
+  "failed"
+ ],
+ "fields": [
+  {
+   "fieldname": "campaign_name",
+   "fieldtype": "Data",
+   "label": "Campaign",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "privacy_notice",
+   "fieldtype": "Link",
+   "label": "Notice",
+   "options": "Privacy Notice",
+   "reqd": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nReady\nSending\nSent",
+   "default": "Draft",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_campaign",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "source_doctype",
+   "fieldtype": "Link",
+   "label": "Send To",
+   "options": "DocType",
+   "reqd": 1,
+   "description": "The records whose people are told: Employee, Customer, Contact, Lead, Supplier, Job Applicant or User."
+  },
+  {
+   "fieldname": "email_field",
+   "fieldtype": "Data",
+   "label": "Email Field",
+   "description": "Left empty, the usual email field of that record type is used."
+  },
+  {
+   "fieldname": "created_before",
+   "fieldtype": "Date",
+   "label": "Records Created Before",
+   "description": "Left empty, everyone. Set it to tell only people whose data pre-dates a date (section 5(2))."
+  },
+  {
+   "fieldname": "counts_section",
+   "fieldtype": "Section Break",
+   "label": "Deliveries"
+  },
+  {
+   "fieldname": "recipients",
+   "fieldtype": "Int",
+   "label": "People",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sent",
+   "fieldtype": "Int",
+   "label": "Sent",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_counts",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "no_email",
+   "fieldtype": "Int",
+   "label": "Without Email",
+   "read_only": 1
+  },
+  {
+   "fieldname": "failed",
+   "fieldtype": "Int",
+   "label": "Failed",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-05 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Dpdpa",
+ "name": "Notice Campaign",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "create": 1,
+   "write": 1,
+   "share": 1,
+   "role": "Data Protection Officer"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "create": 1,
+   "write": 1,
+   "share": 1,
+   "role": "System Manager"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Compliance Manager"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "DPDP Auditor"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "campaign_name",
+ "track_changes": 1
+}

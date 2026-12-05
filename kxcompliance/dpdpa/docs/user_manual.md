@@ -1,6 +1,6 @@
 # Dpdpa Module — User Manual
 
-How to set up and use the DPDP features of the KlyONIX Compliance app, as they stand after Phase 2 (5 December 2026).
+How to set up and use the DPDP features of the KlyONIX Compliance app, as they stand after Phase 3 (5 December 2026).
 
 ## Who this manual is for
 
@@ -23,7 +23,7 @@ A System Manager gives each person their DPDP role in Desk; the person then find
 2. In **Roles**, tick Data Protection Officer, Grievance Officer, Data Steward or DPDP Auditor, and save.
 3. The person signs out and in again, then clicks **DPDP** in the Desk sidebar.
 
-The workspace has shortcuts to DPDP Settings, Privacy Request (showing open ones), Personal Data Breach (showing unreported ones), Privacy Consent, this guide, and under **Know the data**: Personal Data Map (showing fields awaiting review), Processing Purpose (showing drafts), Data Processor and Personal Data Inventory.
+The workspace has shortcuts to DPDP Settings, Privacy Request (showing open ones), Personal Data Breach (showing unreported ones), Privacy Consent, this guide, and under **Know the data**: Personal Data Map (showing fields awaiting review), Processing Purpose (showing drafts), Data Processor and Personal Data Inventory; and under **Notice and consent**: Privacy Notice (showing drafts), Consent Record (showing consents in force) and Notice Campaign.
 
 ## Setting up DPDP Settings
 
@@ -102,7 +102,53 @@ A vendor that handles personal data for the company is a Data Processor, and may
 
 Open **DPDP → Personal Data Inventory**. It is the company's record of processing: each field in the map with its purpose, lawful ground, whose data, category, retention period, the vendors it is shared with, and who reviewed it. The tiles at the top count fields confirmed and awaiting review, purposes not yet approved or without a retention period, and vendors with contract gaps. Filter by purpose, whose data, category or DocType, or show sensitive fields only. Export it from the menu for auditors.
 
-## The privacy notice and consent
+## Privacy notices for everyone
+
+Every person whose data the company holds must be told what it holds, why, and how to use their rights (section 5). A privacy notice is written for one kind of person (employees, customers, leads and so on) in one language, and lists the purposes that concern them.
+
+**Writing and publishing a notice (Data Protection Officer)**
+
+1. Approve the purposes it will cover, and have their fields confirmed in the data map; a notice lists only confirmed data.
+2. Open **DPDP → Privacy Notice → New**. Choose **For** (the kind of person) and the **Language**.
+3. Under **Purposes**, add each purpose that concerns them. Save: each row shows whether it needs consent, the personal data from the map, and how long it is kept.
+4. Click **Write the Notice**. A draft appears with, for each purpose, the data, the basis, the retention and who it is shared with, followed by withdrawal, rights, contact and the right to complain to the Board.
+5. Edit it into plain language, or translate it, then click **Publish**.
+
+Publishing is refused, with the reasons, until every purpose is approved and has confirmed data, the notice has text, and DPDP Settings has a published contact email. A published notice cannot be changed: its words are fingerprinted, so any consent can prove what the person read. To change it, click **New Version**, edit the draft and publish it; the old version is then marked Superseded and stays on record. **View Public Page** opens it at `/privacy-notice/…`, the address sent to people.
+
+**Telling people whose data you already hold (Data Protection Officer)**
+
+People whose data was collected before the Act must be given the notice as soon as reasonably practicable (section 5(2)).
+
+1. Open **DPDP → Notice Campaign → New**. Choose the published **Notice** and **Send To**: Employee, Customer, Contact, Lead, Supplier, Job Applicant or User.
+2. Leave **Email Field** empty to use the usual one (for employees: preferred, then personal, then company email). Set **Records Created Before** to tell only people whose data pre-dates a date.
+3. Save, then click **Prepare**. Each person becomes a Notice Delivery; an email address is sent to once, and people without one are listed as **No Email**.
+4. Check the numbers, then click **Send**. The emails go out in the background with the notice and its online address; each delivery records when it was sent and which version.
+
+People without an email must be told another way, such as on paper; keep that evidence.
+
+## Consent from people without a login
+
+Where a purpose rests on consent, the company must be able to prove it was given freely, for that purpose, after the notice (section 6). A Consent Record is that proof, one per person per purpose.
+
+**Recording consent (Data Protection Officer, grievance officer, Compliance Manager)**
+
+1. Open **DPDP → Consent Record → New**.
+2. Enter the person, their email and who they are; link their record (Lead, Customer, Employee…) if there is one.
+3. Choose the **Notice Shown**: only the published notice for that kind of person can be chosen. Then the **Purpose**: only its purposes that need consent are offered.
+4. Enter when and how it was given. For a signed paper form or an email, attach it under **Evidence**. If a parent or guardian gave it, name them.
+5. Submit.
+
+Once submitted it cannot be edited or deleted. The person is emailed what they agreed to, the notice's address, and a link to withdraw in one click (untick **Email a Confirmation** to skip this).
+
+**Withdrawing**
+
+- **The person**: clicks the link in their confirmation email and then **Withdraw my consent**. Nothing else is asked.
+- **Staff, for them**: open the Consent Record, click **Withdraw**, choose how they asked and note their reason.
+
+Either way the record is cancelled, keeping when and how, and the Data Protection Officer gets a task to stop the processing and to tell the vendors serving that purpose, who are named in it (section 6(6)). Until a DPO is appointed, the System Managers get the task. A withdrawn consent cannot be revived; if the person agrees again, record a new consent.
+
+## The privacy notice and consent in the /compliance app
 
 Everyone using the `/compliance` app reads and accepts a privacy notice before they start, and again whenever it changes.
 
@@ -126,7 +172,7 @@ The notice opens the first time you use the app. Read it and click **I have read
 
 Every consent of yours ends at once. As the notice says, you can then no longer use the app; it asks you to accept the notice again before you continue. Withdrawal does not undo what was done with your data before it.
 
-Phase 3 adds notices for each purpose and language, and consent records for people who have no app login, such as customers and job applicants.
+For everyone else, such as customers, leads and job applicants, see the two sections above.
 
 ## Requests from people
 
@@ -200,10 +246,14 @@ The company must be able to prove notice and consent (section 6(10)); these reco
 | "Board Reported On … cannot be before the breach was discovered." | A reporting date is earlier than discovery | Correct the date |
 | "The privacy notice has changed since you opened it." | A new version was saved while you read | Read the new notice, then accept |
 | "Say what you are asking for." | A request was sent without details | Describe the request |
+| "… has been published and cannot change. Click New Version to change the notice." | A published notice was edited | Make a new version |
+| "The purpose … is not approved." / "No personal data of … is confirmed for …" | The notice is not ready to publish | Approve the purpose; confirm its fields in the data map |
+| "The purpose … does not cover …." | The purpose is not about that kind of person | Add them under Whose Data in the purpose, or choose another purpose |
+| "… rests on …, not consent, so no consent is recorded for it." | Consent was recorded for a purpose with another lawful ground | No consent is needed; nothing to record |
+| "A withdrawn consent stays withdrawn." | Amend was tried on a withdrawn consent | Record a new consent |
 
 ## Coming in later phases
 
-- **Phase 3**: notices per purpose and language, a consent ledger for everyone, and re-notice for data held from before the Act.
 - **Phase 4**: the public `/privacy` page with an emailed code, one record per person, generated access answers, and reminders at 60 and 80 days.
 - **Phase 5**: automatic erasure with 48 hours' notice, and an erasure log.
 - **Phase 6**: a daily safeguards check, field masking and access reviews.

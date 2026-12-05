@@ -376,6 +376,9 @@ fixtures = [
 # link into /compliance/account opens the app rather than a 404.
 website_route_rules = [
 	{"from_route": "/compliance/<path:app_path>", "to_route": "compliance"},
+	# The Dpdpa module's public pages: a published privacy notice, and withdrawing consent.
+	{"from_route": "/privacy-notice/<name>", "to_route": "privacy_notice"},
+	{"from_route": "/privacy-withdraw", "to_route": "privacy_withdraw"},
 ]
 
 # Frappe 15 has no Chrome printing of its own; the app's bills and receipts print with the

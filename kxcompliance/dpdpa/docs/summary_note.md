@@ -2,7 +2,7 @@
 
 *As of 5 December 2026*
 
-The Dpdpa module is the part of the KlyONIX Compliance app that runs the company's compliance with the Digital Personal Data Protection Act, 2023 and the DPDP Rules, 2025, whose duties become enforceable on **13 May 2027**. Phases 1 and 2 of 10 are installed and tested. Phase 1 set up the module, its four roles, DPDP Settings with the legal timelines, and this DPDP workspace. Phase 2 maps the company's personal data: which field of which record holds whose data, why, on what lawful ground, for how long, and which vendors receive it. They work alongside the app's existing privacy notice, privacy requests and breach log.
+The Dpdpa module is the part of the KlyONIX Compliance app that runs the company's compliance with the Digital Personal Data Protection Act, 2023 and the DPDP Rules, 2025, whose duties become enforceable on **13 May 2027**. Phases 1 to 3 of 10 are installed and tested. Phase 1 set up the module, its four roles, DPDP Settings with the legal timelines, and this DPDP workspace. Phase 2 maps the company's personal data: which field of which record holds whose data, why, on what lawful ground, for how long, and which vendors receive it. Phase 3 tells people: privacy notices written from the map, a consent ledger for people with or without a login, one-click withdrawal by email link, and campaigns that send the notice to people whose data the company already holds. They work alongside the app's existing privacy notice, privacy requests and breach log.
 
 ## What is available today
 
@@ -21,6 +21,10 @@ The Dpdpa module is the part of the KlyONIX Compliance app that runs the company
 | **Phase 2:** processing purposes — 11 drafts with lawful ground and retention period, for the DPO to approve | DPDP → Processing Purpose | Data Protection Officer | s.4, s.6, s.7, s.8(7) |
 | **Phase 2:** register of data processors (vendors) with contract checks | DPDP → Data Processor | Data Protection Officer | s.8(2), s.16 |
 | **Phase 2:** Personal Data Inventory — the company's record of processing | DPDP → Personal Data Inventory | All DPDP roles | s.8(1), s.10 |
+| **Phase 3:** privacy notices per kind of person and language, drafted from the approved purposes and the confirmed map; once published their words are fixed and fingerprinted, and each change is a new version | DPDP → Privacy Notice; public at /privacy-notice/… | Data Protection Officer | s.5, Rule 3 |
+| **Phase 3:** consent ledger — one record per person per purpose, tied to the exact notice shown; cannot be edited, and is withdrawn by cancelling | DPDP → Consent Record | DPO, grievance officer, Compliance Managers | s.6, s.6(10) |
+| **Phase 3:** a confirmation email for each consent, with a one-click withdrawal link; on withdrawal the DPO gets a task naming the vendors to tell | Email; /privacy-withdraw | Every person; DPO acts | s.6(4), s.6(6) |
+| **Phase 3:** notice campaigns that email the notice to employees, customers, contacts, leads, suppliers, applicants or users, logging each delivery | DPDP → Notice Campaign | Data Protection Officer | s.5(2) |
 
 ## Decisions taken on 5 December 2026
 
@@ -37,11 +41,10 @@ The Dpdpa module is the part of the KlyONIX Compliance app that runs the company
 
 ## What comes next
 
-Eight phases remain, each ending with a demonstration and sign-off before the next begins. Building finishes in April 2027, leaving May for training and a mock audit.
+Seven phases remain, each ending with a demonstration and sign-off before the next begins. Building finishes in April 2027, leaving May for training and a mock audit.
 
 | Phase | Weeks of build | What it delivers |
 | --- | --- | --- |
-| 3. Notice and consent | 3 | Notices per audience, purpose and language; a consent ledger that cannot be edited; re-notice to people whose data pre-dates the Act |
 | 4. Rights requests | 3 | One record per person across the ERP; public `/privacy` request form with emailed code; access answers generated from the data map; reminders at 60 and 80 days |
 | 5. Retention and erasure | 2 | Daily retention run, 48-hour notice before erasure, anonymisation per field, erasure log, tasks for vendors |
 | 6. Security safeguards | 2 | Daily check of Rule 6 controls, field masking, sensitive-record view log, quarterly access reviews |
@@ -60,4 +63,7 @@ Eight phases remain, each ending with a demonstration and sign-off before the ne
 - List the vendors who receive personal data (payroll bureau, cloud host, courier, insurer, background-check agency and so on) and check their contracts.
 - Decide where employees' children's names and ages are kept: the ERP has no field for them today, only Employee → Family Background (free text) and No. of Dependents.
 - Choose whether to work with a registered Consent Manager; until then that part of Phase 9 waits.
-- Sign off Phase 2 so Phase 3 can begin.
+- Enter the published contact email in DPDP Settings: no notice can be published without it.
+- Once purposes are approved and their fields confirmed, have the DPO publish a notice for each kind of person, and decide which languages besides English are needed.
+- Check that the site sends email (Email Account) before sending a notice campaign; send the first one to a small group.
+- Sign off Phase 3 so Phase 4 can begin.

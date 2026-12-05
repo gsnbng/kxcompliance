@@ -1,0 +1,18 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="dpdp-notice" style="max-width: 760px; margin: 0 auto; line-height: 1.6">
+	{% if current %}
+	<div class="alert alert-warning">
+		{{ _("A newer version of this notice is in force:") }}
+		<a href="/privacy-notice/{{ current | urlencode }}">{{ current }}</a>
+	</div>
+	{% endif %}
+	{{ notice.notice_text }}
+	<hr>
+	<p class="text-muted small">
+		{{ _("Version {0}, published on {1}.").format(notice.version, published_on) }}<br>
+		{{ _("Fingerprint (SHA-256):") }} <code style="word-break: break-all">{{ notice.content_hash }}</code>
+	</p>
+</div>
+{% endblock %}

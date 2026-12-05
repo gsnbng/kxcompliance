@@ -1,0 +1,319 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-12-05 18:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "principal_name",
+  "email",
+  "data_principal_type",
+  "column_break_person",
+  "reference_doctype",
+  "reference_name",
+  "status",
+  "consent_section",
+  "privacy_notice",
+  "notice_version",
+  "notice_hash",
+  "processing_purpose",
+  "column_break_consent",
+  "given_on",
+  "method",
+  "evidence",
+  "given_by",
+  "guardian_name",
+  "ip_address",
+  "send_confirmation",
+  "withdrawal_section",
+  "withdrawn_on",
+  "withdrawal_method",
+  "column_break_withdrawal",
+  "withdrawal_reason",
+  "withdraw_key_hash",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "CR-.YYYY.-",
+   "default": "CR-.YYYY.-",
+   "hidden": 1
+  },
+  {
+   "fieldname": "principal_name",
+   "fieldtype": "Data",
+   "label": "Person",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email",
+   "options": "Email",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "data_principal_type",
+   "fieldtype": "Link",
+   "label": "Who They Are",
+   "options": "Data Principal Type",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "column_break_person",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "reference_doctype",
+   "fieldtype": "Link",
+   "label": "Record Type",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "reference_name",
+   "fieldtype": "Dynamic Link",
+   "label": "Record",
+   "options": "reference_doctype"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nGiven\nWithdrawn",
+   "default": "Draft",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "consent_section",
+   "fieldtype": "Section Break",
+   "label": "Consent"
+  },
+  {
+   "fieldname": "privacy_notice",
+   "fieldtype": "Link",
+   "label": "Notice Shown",
+   "options": "Privacy Notice",
+   "reqd": 1
+  },
+  {
+   "fieldname": "notice_version",
+   "fieldtype": "Int",
+   "label": "Notice Version",
+   "fetch_from": "privacy_notice.version",
+   "read_only": 1
+  },
+  {
+   "fieldname": "notice_hash",
+   "fieldtype": "Data",
+   "label": "Notice Fingerprint",
+   "fetch_from": "privacy_notice.content_hash",
+   "read_only": 1
+  },
+  {
+   "fieldname": "processing_purpose",
+   "fieldtype": "Link",
+   "label": "Purpose",
+   "options": "Processing Purpose",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "column_break_consent",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "given_on",
+   "fieldtype": "Datetime",
+   "label": "Given On",
+   "reqd": 1,
+   "default": "Now"
+  },
+  {
+   "fieldname": "method",
+   "fieldtype": "Select",
+   "label": "How It Was Given",
+   "options": "Online form\nEmail confirmation\nSigned paper form\nIn the app\nConsent Manager",
+   "reqd": 1
+  },
+  {
+   "fieldname": "evidence",
+   "fieldtype": "Attach",
+   "label": "Evidence",
+   "description": "The signed form or the person's email. Needed for paper and email consent.",
+   "mandatory_depends_on": "eval:['Signed paper form','Email confirmation'].includes(doc.method)"
+  },
+  {
+   "fieldname": "given_by",
+   "fieldtype": "Select",
+   "label": "Given By",
+   "options": "The person\nParent or guardian",
+   "default": "The person"
+  },
+  {
+   "fieldname": "guardian_name",
+   "fieldtype": "Data",
+   "label": "Parent or Guardian",
+   "depends_on": "eval:doc.given_by=='Parent or guardian'",
+   "mandatory_depends_on": "eval:doc.given_by=='Parent or guardian'"
+  },
+  {
+   "fieldname": "ip_address",
+   "fieldtype": "Data",
+   "label": "IP Address",
+   "read_only": 1
+  },
+  {
+   "fieldname": "send_confirmation",
+   "fieldtype": "Check",
+   "label": "Email a Confirmation",
+   "default": "1",
+   "description": "On submit, emails the person what they agreed to, with a link to withdraw."
+  },
+  {
+   "fieldname": "withdrawal_section",
+   "fieldtype": "Section Break",
+   "depends_on": "eval:doc.docstatus==2",
+   "label": "Withdrawal"
+  },
+  {
+   "fieldname": "withdrawn_on",
+   "fieldtype": "Datetime",
+   "label": "Withdrawn On",
+   "read_only": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "withdrawal_method",
+   "fieldtype": "Select",
+   "label": "How It Was Withdrawn",
+   "options": "\nEmail link\nWritten request\nIn the app\nConsent Manager",
+   "read_only": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "column_break_withdrawal",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "withdrawal_reason",
+   "fieldtype": "Small Text",
+   "label": "Reason Given",
+   "read_only": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "withdraw_key_hash",
+   "fieldtype": "Data",
+   "label": "Withdraw Key Hash",
+   "hidden": 1,
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "print_hide": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Consent Record",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-05 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Dpdpa",
+ "name": "Consent Record",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "create": 1,
+   "write": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "role": "Data Protection Officer"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "create": 1,
+   "write": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "role": "System Manager"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "create": 1,
+   "write": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "role": "Grievance Officer"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "create": 1,
+   "write": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "role": "Compliance Manager"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Data Steward"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "DPDP Auditor"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "principal_name",
+ "track_changes": 1
+}

@@ -1,0 +1,133 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div style="max-width: 640px; margin: 0 auto; line-height: 1.6">
+	<h3>{{ _("Your personal data held by {0}").format(fiduciary) }}</h3>
+	{% if not enabled %}
+	<p>{{ _("This page is not open. Write to {0} instead.").format(contact_email or "") }}</p>
+	{% else %}
+	<p>
+		{{ _("You can ask to see a summary of your personal data, to correct or erase it, raise a grievance, or nominate someone to act for you. We answer within {0} days, by email.").format(response_days) }}
+	</p>
+
+	<div id="step-email">
+		<p>{{ _("First, prove you hold your email address. We will send it a code.") }}</p>
+		<div class="form-group">
+			<input type="email" id="dp-email" class="form-control" placeholder="{{ _('Your email') }}" autocomplete="email">
+		</div>
+		<button class="btn btn-primary" id="dp-send">{{ _("Send me a code") }}</button>
+	</div>
+
+	<div id="step-code" class="hidden">
+		<p id="dp-sent"></p>
+		<div class="form-group">
+			<input type="text" id="dp-code" class="form-control" inputmode="numeric" maxlength="6" placeholder="{{ _('6-digit code') }}" autocomplete="one-time-code">
+		</div>
+		<button class="btn btn-primary" id="dp-verify">{{ _("Verify") }}</button>
+	</div>
+
+	<div id="step-request" class="hidden">
+		<h4>{{ _("Your requests") }}</h4>
+		<div id="dp-requests"></div>
+		<h4 class="mt-4">{{ _("Make a request") }}</h4>
+		<div class="form-group">
+			<label for="dp-name">{{ _("Your name") }}</label>
+			<input type="text" id="dp-name" class="form-control" maxlength="140">
+		</div>
+		<div class="form-group">
+			<label for="dp-type">{{ _("What do you want?") }}</label>
+			<select id="dp-type" class="form-control">
+				{% for value, label in request_types %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+			</select>
+		</div>
+		<div id="dp-nominee" class="hidden">
+			<div class="form-group"><input type="text" id="dp-nominee-name" class="form-control" placeholder="{{ _('Nominee name') }}"></div>
+			<div class="form-group"><input type="email" id="dp-nominee-email" class="form-control" placeholder="{{ _('Nominee email') }}"></div>
+			<div class="form-group"><input type="text" id="dp-nominee-relation" class="form-control" placeholder="{{ _('Relationship to you') }}"></div>
+		</div>
+		<div class="form-group">
+			<label for="dp-details">{{ _("Details") }}</label>
+			<textarea id="dp-details" class="form-control" rows="4" maxlength="2000"></textarea>
+		</div>
+		<button class="btn btn-primary" id="dp-submit">{{ _("Send request") }}</button>
+		<p id="dp-done" class="alert alert-success hidden mt-3"></p>
+	</div>
+	{% endif %}
+</div>
+{% endblock %}
+
+{% block script %}
+{% if enabled %}
+<script>
+	(() => {
+		const $ = (id) => document.getElementById(id);
+		const show = (id) => {
+			["step-email", "step-code", "step-request"].forEach((s) => $(s).classList.toggle("hidden", s !== id));
+		};
+		let email = "";
+		let token = "";
+		const call = (method, args, done, button) => {
+			if (button) button.disabled = true;
+			frappe.call({
+				method: "kxcompliance.dpdpa.privacy_page." + method,
+				args,
+				callback: (r) => done(r.message),
+				always: () => button && (button.disabled = false),
+			});
+		};
+		const listRequests = () =>
+			call("my_requests", { token }, (rows) => {
+				const box = $("dp-requests");
+				box.replaceChildren();
+				if (!rows.length) {
+					box.textContent = {{ _("None yet.") | tojson }};
+					return;
+				}
+				const list = document.createElement("ul");
+				rows.forEach((r) => {
+					const item = document.createElement("li");
+					item.textContent = `${r.name}: ${__(r.request_type)}, ${__(r.status)}` +
+						(r.closed_on ? "" : `, ${ {{ _("answer due by") | tojson }} } ${frappe.datetime.str_to_user(r.due_by)}`);
+					list.appendChild(item);
+				});
+				box.appendChild(list);
+			});
+
+		$("dp-send").addEventListener("click", (e) => {
+			email = $("dp-email").value.trim();
+			call("request_code", { email }, (message) => {
+				$("dp-sent").textContent = message;
+				show("step-code");
+			}, e.target);
+		});
+		$("dp-verify").addEventListener("click", (e) => {
+			call("verify_code", { email, code: $("dp-code").value.trim() }, (t) => {
+				token = t;
+				show("step-request");
+				listRequests();
+			}, e.target);
+		});
+		$("dp-type").addEventListener("change", () => {
+			$("dp-nominee").classList.toggle("hidden", $("dp-type").value !== "Nominate someone");
+		});
+		$("dp-submit").addEventListener("click", (e) => {
+			call("submit_request", {
+				token,
+				request_type: $("dp-type").value,
+				details: $("dp-details").value,
+				full_name: $("dp-name").value,
+				nominee_name: $("dp-nominee-name").value,
+				nominee_email: $("dp-nominee-email").value,
+				nominee_relation: $("dp-nominee-relation").value,
+			}, (r) => {
+				$("dp-done").textContent = {{ _("Request {0} received. We will answer by email by {1}.") | tojson }}
+					.replace("{0}", r.name).replace("{1}", frappe.datetime.str_to_user(r.due_by));
+				$("dp-done").classList.remove("hidden");
+				$("dp-details").value = "";
+				listRequests();
+			}, e.target);
+		});
+	})();
+</script>
+{% endif %}
+{% endblock %}

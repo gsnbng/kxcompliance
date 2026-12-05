@@ -8,7 +8,7 @@ from frappe.model.document import Document
 from frappe.utils import add_days, getdate, now_datetime
 
 from kxcompliance.kx_compliance.privacy import RESPONSE_DAYS
-from kxcompliance.kx_compliance.reminders import compliance_managers, send_email
+from kxcompliance.kx_compliance.reminders import compliance_managers, send_email, sender_address
 
 CLOSED = ("Done", "Declined")
 
@@ -58,20 +58,29 @@ class PrivacyRequest(Document):
 		if self.status not in CLOSED or (before and before.status in CLOSED):
 			return
 		subject = _("Your privacy request {0} is {1}").format(self.name, _(self.status).lower())
-		enqueue_create_notification(
-			self.requested_by,
-			{
-				"type": "Alert",
-				"document_type": self.doctype,
-				"document_name": self.name,
-				"subject": subject,
-				"email_content": frappe.utils.escape_html(self.response),
-			},
-		)
-		send_email(
-			[self.requested_by],
-			subject,
-			frappe.utils.escape_html(self.response).replace("\n", "<br>"),
-			self.doctype,
-			self.name,
-		)
+		message = frappe.utils.escape_html(self.response).replace("\n", "<br>")
+		if self.get("access_summary"):
+			# Drafted from the data map by the Dpdpa module and checked by staff (section 11).
+			message += "<hr>" + self.access_summary
+		if self.requested_by:
+			enqueue_create_notification(
+				self.requested_by,
+				{
+					"type": "Alert",
+					"document_type": self.doctype,
+					"document_name": self.name,
+					"subject": subject,
+					"email_content": frappe.utils.escape_html(self.response),
+				},
+			)
+			send_email([self.requested_by], subject, message, self.doctype, self.name)
+		elif self.get("requester_email"):
+			# From the privacy page: no login, only the email the person proved they hold.
+			frappe.sendmail(
+				recipients=[self.requester_email],
+				sender=sender_address(),
+				subject=subject,
+				message=message,
+				reference_doctype=self.doctype,
+				reference_name=self.name,
+			)

@@ -1,6 +1,6 @@
 # Dpdpa Module — User Manual
 
-How to set up and use the DPDP features of the KlyONIX Compliance app, as they stand after Phase 3 (5 December 2026).
+How to set up and use the DPDP features of the KlyONIX Compliance app, as they stand after Phase 4 (5 December 2026).
 
 ## Who this manual is for
 
@@ -23,7 +23,7 @@ A System Manager gives each person their DPDP role in Desk; the person then find
 2. In **Roles**, tick Data Protection Officer, Grievance Officer, Data Steward or DPDP Auditor, and save.
 3. The person signs out and in again, then clicks **DPDP** in the Desk sidebar.
 
-The workspace has shortcuts to DPDP Settings, Privacy Request (showing open ones), Personal Data Breach (showing unreported ones), Privacy Consent, this guide, and under **Know the data**: Personal Data Map (showing fields awaiting review), Processing Purpose (showing drafts), Data Processor and Personal Data Inventory; and under **Notice and consent**: Privacy Notice (showing drafts), Consent Record (showing consents in force) and Notice Campaign.
+The workspace has shortcuts to DPDP Settings, Privacy Request (showing open ones), Personal Data Breach (showing unreported ones), Privacy Consent, this guide, and under **Know the data**: Personal Data Map (showing fields awaiting review), Processing Purpose (showing drafts), Data Processor and Personal Data Inventory; and under **Notice and consent**: Privacy Notice (showing drafts), Consent Record (showing consents in force) and Notice Campaign; and under **People's rights**: Data Principal and the public privacy page.
 
 ## Setting up DPDP Settings
 
@@ -37,14 +37,14 @@ The Data Protection Officer fills DPDP Settings once, before the privacy page go
 | Published Contact | Contact Is | "Person answering for the company", or "Data Protection Officer" if one is appointed |
 | Published Contact | Contact Name, Email, Phone | Shown on the privacy page and in every reply (section 8(9), Rule 9) |
 | Published Contact | Grievance Officer, Grievance Officer Email | Named in the app's privacy notice; changing them here changes them in the app's Settings → Privacy too, and the other way round |
-| Published Contact | Grievance Officer's Login | The user told of each new request (used from Phase 4) |
+| Published Contact | Grievance Officer's Login | The user told of each new request, and reminded of open ones |
 | Timelines | Answer Requests Within (Days) | 90 or fewer (Rule 14) |
 | Timelines | Remind After, Escalate After (Days) | Defaults 60 and 80; each must be before the answer is due, the reminder first; 0 turns one off |
 | Timelines | Board Report Within (Hours) | 72 or fewer (Rule 7) |
 | Timelines | CERT-In Report Within (Hours) | 6 or fewer (CERT-In directions, 28 April 2022) |
 | Timelines | Notice Before Erasure (Hours) | 48 or more (Rule 8) |
 | Timelines | Keep Logs For (Days) | 365 or more (Rules 6 and 8) |
-| Privacy Page | Publish the Privacy Page | On by default; the public page arrives in Phase 4 |
+| Privacy Page | Publish the Privacy Page | Opens `/privacy` to the public; untick to close it |
 | Privacy Page | Emailed Code Valid For (Minutes) | 1 to 60; default 10 |
 | Significant Data Fiduciary | Notified as a Significant Data Fiduciary | Tick only if the government has notified the company; then give the date and reference |
 
@@ -176,9 +176,19 @@ For everyone else, such as customers, leads and job applicants, see the two sect
 
 ## Requests from people
 
-People can ask to see, correct or erase their data, or raise a grievance; each request is answered within 90 days.
+People can ask to see, correct or erase their data, raise a grievance, or nominate someone to act for them if they die or cannot act (sections 11 to 14). Each request is answered within the days set in DPDP Settings, at most 90.
 
-**Asking (every user)**
+**Asking on the public privacy page (anyone)**
+
+Anyone, with or without a login, can use `https://<your site>/privacy`:
+
+1. Enter your email and click **Send me a code**. A six-digit code is emailed to you; it works once, for the minutes set in DPDP Settings (default 10), and five wrong tries end it.
+2. Enter the code and click **Verify**. For the next half hour you can see your requests and make new ones.
+3. Enter your name, choose what you want, describe it, and click **Send request**. To nominate someone, give their name, email and relationship.
+
+The page never shows your data: the answer is emailed to the address you verified.
+
+**Asking in the /compliance app (its users)**
 
 1. Open **Account → Your privacy → Ask about my data**.
 2. Choose what you want: See my data, Correct my data, Erase my data, or Grievance.
@@ -188,14 +198,23 @@ The request appears under Your privacy with its status and the date the answer i
 
 **Answering (Grievance Officer, Data Protection Officer, Compliance Manager)**
 
-Compliance Managers are alerted to each new request. Open it in the app under **Settings → Privacy requests**, or in Desk under **DPDP → Privacy Request**.
+Compliance Managers and the grievance officer named in DPDP Settings are alerted to each new request. Open it in Desk under **DPDP → Privacy Request** (requests from the app also appear in the app under **Settings → Privacy requests**). A request made by letter or phone is recorded here too: click **New**, set Received Through to **Recorded by staff** and enter the person's email.
+
+Every request is linked to the person (**Data Principal**): one record listing every Employee, Contact, Lead, Customer, Supplier, job application and User record that has their email or mobile number. Open it with the **Person** button. Click **Find Records** there to look again, and remove any record that belongs to someone else before answering.
+
+- **See my data**: click **Write Access Summary**. It lists the personal data the data map has confirmed in each of their records, why it is held, for how long, and with whom it is shared. Sensitive values (identity numbers, bank details, health) show only their last four characters. Check it, then close the request: the summary is sent with your response.
+- **Correct my data**: under **Corrections**, add a row for each change (record, field name, correct value); the current value is filled in. A Data Steward or the Data Protection Officer clicks **Apply Corrections**: each record is changed and notes the request; a change the record refuses shows why under Could Not Apply.
+- **Erase my data**: erase what no law requires you to keep. Phase 5 automates this.
+- **Nominate someone**: check the nominee's details and close the request as **Done**: the nominee is recorded on the person, marked verified when the request came from their login or verified email.
+
+Then:
 
 1. Set the status to **In Progress** while you work on it.
 2. Do what is asked: show the data, correct the record, or erase what the law does not require you to keep.
 3. Write the **Response**: what you did, or why you could not.
 4. Set the status to **Done**, or **Declined** with the reason.
 
-A request cannot be closed without a response. When it is closed, the person is told in the app and by email, with your response. The due date is 90 days after the request arrives.
+A request cannot be closed without a response. When it is closed, the person is told by email, with your response and any access summary (and in the app, if they asked there). If a request is still open on day 60, the grievance officer and Compliance Managers are reminded; on day 80 it is escalated to the Data Protection Officer (the System Managers until one is appointed). The days are set in DPDP Settings.
 
 Erasure has limits: records a law requires you to keep, such as tax, payroll or company law records, stay. Say which, and for how long, in the response. A person must bring a grievance to you before they can complain to the Data Protection Board (section 13(3)), so answer every grievance fully.
 
@@ -251,10 +270,12 @@ The company must be able to prove notice and consent (section 6(10)); these reco
 | "The purpose … does not cover …." | The purpose is not about that kind of person | Add them under Whose Data in the purpose, or choose another purpose |
 | "… rests on …, not consent, so no consent is recorded for it." | Consent was recorded for a purpose with another lawful ground | No consent is needed; nothing to record |
 | "A withdrawn consent stays withdrawn." | Amend was tried on a withdrawn consent | Record a new consent |
+| "That code is not right." / "The code has expired. Ask for a new one." | On the privacy page, a wrong or old code | Ask for a new code |
+| "Your session has ended. Verify your email again." | More than half an hour since verifying | Verify again |
+| "Only a Data Steward or the Data Protection Officer applies corrections." | Apply Corrections by another role | Ask a steward or the DPO |
 
 ## Coming in later phases
 
-- **Phase 4**: the public `/privacy` page with an emailed code, one record per person, generated access answers, and reminders at 60 and 80 days.
 - **Phase 5**: automatic erasure with 48 hours' notice, and an erasure log.
 - **Phase 6**: a daily safeguards check, field masking and access reviews.
 - **Phase 7**: a full breach workflow with clocks, notices and the Board report.

@@ -2,7 +2,7 @@
 
 *As of 5 December 2026*
 
-The Dpdpa module is the part of the KlyONIX Compliance app that runs the company's compliance with the Digital Personal Data Protection Act, 2023 and the DPDP Rules, 2025, whose duties become enforceable on **13 May 2027**. Phases 1 to 3 of 10 are installed and tested. Phase 1 set up the module, its four roles, DPDP Settings with the legal timelines, and this DPDP workspace. Phase 2 maps the company's personal data: which field of which record holds whose data, why, on what lawful ground, for how long, and which vendors receive it. Phase 3 tells people: privacy notices written from the map, a consent ledger for people with or without a login, one-click withdrawal by email link, and campaigns that send the notice to people whose data the company already holds. They work alongside the app's existing privacy notice, privacy requests and breach log.
+The Dpdpa module is the part of the KlyONIX Compliance app that runs the company's compliance with the Digital Personal Data Protection Act, 2023 and the DPDP Rules, 2025, whose duties become enforceable on **13 May 2027**. Phases 1 to 4 of 10 are installed and tested. Phase 1 set up the module, its four roles, DPDP Settings with the legal timelines, and this DPDP workspace. Phase 2 maps the company's personal data: which field of which record holds whose data, why, on what lawful ground, for how long, and which vendors receive it. Phase 3 tells people: privacy notices written from the map, a consent ledger for people with or without a login, one-click withdrawal by email link, and campaigns that send the notice to people whose data the company already holds. Phase 4 answers people: a public privacy page where anyone proves their email with a code and makes a request, one record per person linking all their ERP records, access summaries drafted from the map, corrections applied by stewards, nominations, and reminders at 60 and 80 days. They work alongside the app's existing privacy notice, privacy requests and breach log.
 
 ## What is available today
 
@@ -24,6 +24,10 @@ The Dpdpa module is the part of the KlyONIX Compliance app that runs the company
 | **Phase 3:** privacy notices per kind of person and language, drafted from the approved purposes and the confirmed map; once published their words are fixed and fingerprinted, and each change is a new version | DPDP → Privacy Notice; public at /privacy-notice/… | Data Protection Officer | s.5, Rule 3 |
 | **Phase 3:** consent ledger — one record per person per purpose, tied to the exact notice shown; cannot be edited, and is withdrawn by cancelling | DPDP → Consent Record | DPO, grievance officer, Compliance Managers | s.6, s.6(10) |
 | **Phase 3:** a confirmation email for each consent, with a one-click withdrawal link; on withdrawal the DPO gets a task naming the vendors to tell | Email; /privacy-withdraw | Every person; DPO acts | s.6(4), s.6(6) |
+| **Phase 4:** public privacy page — anyone verifies their email with a six-digit code, then asks to see, correct or erase their data, raises a grievance or nominates someone; nothing personal is shown on the page | `/privacy` | Every person | s.11–14, Rule 14 |
+| **Phase 4:** Data Principal — one record per person, listing every Employee, Contact, Lead, Customer, Supplier, applicant and User record found by their email or mobile, and their nominee | DPDP → Data Principal | Grievance officer, DPO | s.11, s.14 |
+| **Phase 4:** access summary drafted from the data map, with sensitive values masked, sent with the answer; corrections applied by a Data Steward or the DPO and logged | Privacy Request → Write Access Summary / Apply Corrections | Grievance officer; stewards correct | s.11, s.12 |
+| **Phase 4:** deadline from DPDP Settings; reminder at 60 days, escalation to the DPO at 80; the grievance officer is told of each new request | Daily, automatic | Automatic | Rule 14 |
 | **Phase 3:** notice campaigns that email the notice to employees, customers, contacts, leads, suppliers, applicants or users, logging each delivery | DPDP → Notice Campaign | Data Protection Officer | s.5(2) |
 
 ## Decisions taken on 5 December 2026
@@ -41,11 +45,10 @@ The Dpdpa module is the part of the KlyONIX Compliance app that runs the company
 
 ## What comes next
 
-Seven phases remain, each ending with a demonstration and sign-off before the next begins. Building finishes in April 2027, leaving May for training and a mock audit.
+Six phases remain, each ending with a demonstration and sign-off before the next begins. Building finishes in April 2027, leaving May for training and a mock audit.
 
 | Phase | Weeks of build | What it delivers |
 | --- | --- | --- |
-| 4. Rights requests | 3 | One record per person across the ERP; public `/privacy` request form with emailed code; access answers generated from the data map; reminders at 60 and 80 days |
 | 5. Retention and erasure | 2 | Daily retention run, 48-hour notice before erasure, anonymisation per field, erasure log, tasks for vendors |
 | 6. Security safeguards | 2 | Daily check of Rule 6 controls, field masking, sensitive-record view log, quarterly access reviews |
 | 7. Breach response | 2 | Incident workflow with 6- and 72-hour clocks, notices to affected people, Board report draft, quarterly drills |
@@ -66,4 +69,6 @@ Seven phases remain, each ending with a demonstration and sign-off before the ne
 - Enter the published contact email in DPDP Settings: no notice can be published without it.
 - Once purposes are approved and their fields confirmed, have the DPO publish a notice for each kind of person, and decide which languages besides English are needed.
 - Check that the site sends email (Email Account) before sending a notice campaign; send the first one to a small group.
-- Sign off Phase 3 so Phase 4 can begin.
+- Set the Grievance Officer's Login in DPDP Settings, so they are told of each new request.
+- Link `/privacy` from the company website, and test it once with your own email before it is announced.
+- Sign off Phase 4 so Phase 5 can begin.

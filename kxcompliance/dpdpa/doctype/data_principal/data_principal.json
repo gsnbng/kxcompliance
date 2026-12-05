@@ -1,0 +1,190 @@
+{
+ "actions": [],
+ "autoname": "format:DP-{#####}",
+ "creation": "2026-12-05 20:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "full_name",
+  "email",
+  "mobile",
+  "column_break_person",
+  "date_of_birth",
+  "records_found_on",
+  "records_section",
+  "records",
+  "nominee_section",
+  "nominee_name",
+  "nominee_email",
+  "nominee_relation",
+  "column_break_nominee",
+  "nominated_on",
+  "nominee_verified",
+  "nominee_verified_by"
+ ],
+ "fields": [
+  {
+   "fieldname": "full_name",
+   "fieldtype": "Data",
+   "label": "Name",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email",
+   "options": "Email",
+   "unique": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "mobile",
+   "fieldtype": "Data",
+   "label": "Mobile",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "column_break_person",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "date_of_birth",
+   "fieldtype": "Date",
+   "label": "Date of Birth",
+   "description": "Used from Phase 8 to tell whether they are a child."
+  },
+  {
+   "fieldname": "records_found_on",
+   "fieldtype": "Datetime",
+   "label": "Records Last Found",
+   "read_only": 1
+  },
+  {
+   "fieldname": "records_section",
+   "fieldtype": "Section Break",
+   "description": "Every record in the ERP about this person. Click Find Records to look them up by email and mobile; remove any that are someone else's.",
+   "label": "Their Records"
+  },
+  {
+   "fieldname": "records",
+   "fieldtype": "Table",
+   "label": "Records",
+   "options": "Data Principal Record"
+  },
+  {
+   "fieldname": "nominee_section",
+   "fieldtype": "Section Break",
+   "collapsible": 1,
+   "label": "Nominee (section 14)"
+  },
+  {
+   "fieldname": "nominee_name",
+   "fieldtype": "Data",
+   "label": "Nominee"
+  },
+  {
+   "fieldname": "nominee_email",
+   "fieldtype": "Data",
+   "label": "Nominee Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "nominee_relation",
+   "fieldtype": "Data",
+   "label": "Relationship"
+  },
+  {
+   "fieldname": "column_break_nominee",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "nominated_on",
+   "fieldtype": "Datetime",
+   "label": "Nominated On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "nominee_verified",
+   "fieldtype": "Check",
+   "label": "Nomination Verified",
+   "description": "The nomination came from the person, through their verified email or in writing."
+  },
+  {
+   "fieldname": "nominee_verified_by",
+   "fieldtype": "Link",
+   "label": "Verified By",
+   "options": "User",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-05 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Dpdpa",
+ "name": "Data Principal",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "create": 1,
+   "write": 1,
+   "share": 1,
+   "role": "System Manager"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "create": 1,
+   "write": 1,
+   "share": 1,
+   "role": "Data Protection Officer"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "create": 1,
+   "write": 1,
+   "share": 1,
+   "role": "Grievance Officer"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "create": 1,
+   "write": 1,
+   "share": 1,
+   "role": "Compliance Manager"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "DPDP Auditor"
+  }
+ ],
+ "search_fields": "email,mobile",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "full_name",
+ "track_changes": 1
+}

@@ -67,8 +67,23 @@ def make_consent(privacy_notice, **values):
 	)
 
 
+SETTINGS = "DPDP Settings"
+
+
+def keep_settings(case):
+	"""Put DPDP Settings back after each test, and drop the cached copy: the cache is not rolled back."""
+	saved = frappe.db.get_singles_dict(SETTINGS, cast=False)
+
+	def restore():
+		frappe.db.set_single_value(SETTINGS, {k: v for k, v in saved.items() if k not in ("name", "doctype")})
+		frappe.clear_document_cache(SETTINGS, SETTINGS)
+
+	case.addCleanup(restore)
+
+
 class ConsentTestCase(IntegrationTestCase):
 	def setUp(self):
+		keep_settings(self)
 		# Frappe 15 rolls back after the whole class, not after each test.
 		frappe.db.set_single_value("DPDP Settings", "contact_email", "privacy@example.com")
 		frappe.clear_document_cache("DPDP Settings", "DPDP Settings")

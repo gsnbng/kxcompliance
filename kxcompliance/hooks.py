@@ -165,6 +165,7 @@ scheduler_events = {
 		"kxcompliance.jobs.document_requests_daily",
 		"kxcompliance.jobs.privacy_daily",
 		"kxcompliance.jobs.billing_overdue_reminders",
+		"kxcompliance.dpdpa.requests.run_daily",
 	],
 	# 	"hourly": [
 	# 		"kxcompliance.tasks.hourly"
@@ -306,6 +307,13 @@ doc_events = {
 	# The grievance officer named in the app's notice is the one DPDP Settings has (dpdpa/contact.py).
 	"KX Compliance Settings": {
 		"on_update": "kxcompliance.dpdpa.contact.from_compliance_settings",
+	},
+	# Requests about people's data: their person, deadline, nominee and grievance officer (dpdpa/requests.py).
+	"Privacy Request": {
+		"before_insert": "kxcompliance.dpdpa.requests.before_insert",
+		"validate": "kxcompliance.dpdpa.requests.validate",
+		"after_insert": "kxcompliance.dpdpa.requests.after_insert",
+		"on_update": "kxcompliance.dpdpa.requests.on_update",
 	},
 	"File": {
 		"after_insert": "kxcompliance.kx_compliance.document_requests.take_emailed_file",

@@ -2,7 +2,7 @@
 
 *As of 5 December 2026*
 
-The Dpdpa module is the part of the KlyONIX Compliance app that runs the company's compliance with the Digital Personal Data Protection Act, 2023 and the DPDP Rules, 2025, whose duties become enforceable on **13 May 2027**. Phases 1 to 5 of 10 are installed and tested. Phase 1 set up the module, its four roles, DPDP Settings with the legal timelines, and this DPDP workspace. Phase 2 maps the company's personal data: which field of which record holds whose data, why, on what lawful ground, for how long, and which vendors receive it. Phase 3 tells people: privacy notices written from the map, a consent ledger for people with or without a login, one-click withdrawal by email link, and campaigns that send the notice to people whose data the company already holds. Phase 4 answers people: a public privacy page where anyone proves their email with a code and makes a request, one record per person linking all their ERP records, access summaries drafted from the map, corrections applied by stewards, nominations, and reminders at 60 and 80 days. Phase 5 erases data that is no longer needed: retention rules, a daily run that proposes records past their retention, a 48-hour notice to each person, erasure by the DPO following the data map, and a permanent erasure log. They work alongside the app's existing privacy notice, privacy requests and breach log.
+The Dpdpa module is the part of the KlyONIX Compliance app that runs the company's compliance with the Digital Personal Data Protection Act, 2023 and the DPDP Rules, 2025, whose duties become enforceable on **13 May 2027**. Phases 1 to 6 of 10 are installed and tested. Phase 1 set up the module, its four roles, DPDP Settings with the legal timelines, and this DPDP workspace. Phase 2 maps the company's personal data: which field of which record holds whose data, why, on what lawful ground, for how long, and which vendors receive it. Phase 3 tells people: privacy notices written from the map, a consent ledger for people with or without a login, one-click withdrawal by email link, and campaigns that send the notice to people whose data the company already holds. Phase 4 answers people: a public privacy page where anyone proves their email with a code and makes a request, one record per person linking all their ERP records, access summaries drafted from the map, corrections applied by stewards, nominations, and reminders at 60 and 80 days. Phase 5 erases data that is no longer needed: retention rules, a daily run that proposes records past their retention, a 48-hour notice to each person, erasure by the DPO following the data map, and a permanent erasure log. Phase 6 checks the security safeguards every day, hides sensitive fields from roles that do not need them, logs who opens protected records, and reviews access every quarter. They work alongside the app's existing privacy notice, privacy requests and breach log.
 
 ## What is available today
 
@@ -31,6 +31,9 @@ The Dpdpa module is the part of the KlyONIX Compliance app that runs the company
 | **Phase 5:** retention rules per record type (four starting rules, switched off) and a daily run that proposes records whose purpose's retention period has ended; nothing is erased without the DPO | DPDP → Retention Rule, Erasure Batch | Data Protection Officer | s.8(7), Rule 8 |
 | **Phase 5:** the 48-hour notice by email, then erasure that blanks or anonymises each field as the data map says, keeps fields required by law, deletes change history and attachments, keeps anyone who came back, and asks processors to erase their copies | Erasure Batch → Send Notices, Erase | Data Protection Officer | s.8(7), Rule 8 |
 | **Phase 5:** erasure on request, with no notice period, from an Erase my data request; and an erasure log of every record, with its fields but no values | Privacy Request → Prepare Erasure; DPDP → Erasure Log | DPO; auditors read | s.12, Rule 8(3) |
+| **Phase 6:** daily Safeguard Check of two-factor sign-in, passwords, lock-out, sessions, logs kept a year, encrypted backups and connections, System Managers, dormant accounts, developer tools and view logging; it changes nothing and says how to fix each finding | DPDP → Safeguard Check | DPO, auditors | s.8(5), Rule 6 |
+| **Phase 6:** Field Protection — a record type's confirmed sensitive fields hidden from all but chosen roles, and every opening of its records logged; undone exactly by Undo | DPDP → Field Protection, Record Views | Data Protection Officer | s.8(5), Rule 6 |
+| **Phase 6:** quarterly Access Review of everyone who can open records holding sensitive data, with Keep or Remove for each | DPDP → Access Review | Data Protection Officer | Rule 6 |
 | **Phase 3:** notice campaigns that email the notice to employees, customers, contacts, leads, suppliers, applicants or users, logging each delivery | DPDP → Notice Campaign | Data Protection Officer | s.5(2) |
 
 ## Decisions taken on 5 December 2026
@@ -48,11 +51,10 @@ The Dpdpa module is the part of the KlyONIX Compliance app that runs the company
 
 ## What comes next
 
-Five phases remain, each ending with a demonstration and sign-off before the next begins. Building finishes in April 2027, leaving May for training and a mock audit.
+Four phases remain, each ending with a demonstration and sign-off before the next begins. Building finishes in April 2027, leaving May for training and a mock audit.
 
 | Phase | Weeks of build | What it delivers |
 | --- | --- | --- |
-| 6. Security safeguards | 2 | Daily check of Rule 6 controls, field masking, sensitive-record view log, quarterly access reviews |
 | 7. Breach response | 2 | Incident workflow with 6- and 72-hour clocks, notices to affected people, Board report draft, quarterly drills |
 | 8. Children and guardians | 1 | Age flag on employees' children, parental consent record, no tracking or marketing to minors |
 | 9. Reports and Consent Manager | 2 | DPDP dashboard and registers, monthly summary, DPDP obligations in the compliance calendar |
@@ -74,4 +76,6 @@ Five phases remain, each ending with a demonstration and sign-off before the nex
 - Set the Grievance Officer's Login in DPDP Settings, so they are told of each new request.
 - Link `/privacy` from the company website, and test it once with your own email before it is announced.
 - For each kind of record, decide whether to switch on its retention rule, after the purposes' retention periods are approved and each confirmed field's erasure action (Blank, Anonymise or Keep) is checked.
-- Sign off Phase 5 so Phase 6 can begin.
+- Act on the first Safeguard Check: on this site it reports two-factor sign-in off, no lock-out after wrong passwords, a weak password policy, the Activity Log and Route History cleared after 90 days, unencrypted backups, and developer mode and 17 server scripts on (expected on a development site, not on the live one).
+- For each record type with sensitive data (Employee first), choose the roles that may see it and apply a Field Protection.
+- Sign off Phase 6 so Phase 7 can begin.

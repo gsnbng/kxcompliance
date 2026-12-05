@@ -42,6 +42,17 @@ def set_up():
 	catalogue.seed()
 	data_map.scan()
 	erasure.seed_rules()
+	let_officers_read_view_log()
+
+
+def let_officers_read_view_log():
+	"""Frappe's View Log, which records who opened a protected record, is readable by System
+	Managers only; the DPO and auditors read it too (Rule 6: logs and oversight)."""
+	from frappe.permissions import add_permission
+
+	for role in (DATA_PROTECTION_OFFICER, DPDP_AUDITOR):
+		if not frappe.db.exists("Custom DocPerm", {"parent": "View Log", "role": role, "permlevel": 0}):
+			add_permission("View Log", role, 0)
 
 
 def set_settings_defaults():

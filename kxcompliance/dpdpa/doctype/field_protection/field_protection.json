@@ -1,0 +1,168 @@
+{
+ "actions": [],
+ "autoname": "field:reference_doctype",
+ "creation": "2026-12-06 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "reference_doctype",
+  "status",
+  "applied_on",
+  "applied_by",
+  "column_break_protection",
+  "hide_fields",
+  "log_views",
+  "permlevel",
+  "roles_section",
+  "allowed_roles",
+  "sensitive_fields",
+  "not_hidden",
+  "notes_section",
+  "notes",
+  "applied_records"
+ ],
+ "fields": [
+  {
+   "fieldname": "reference_doctype",
+   "fieldtype": "Link",
+   "label": "Record Type",
+   "options": "DocType",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Not Applied\nApplied",
+   "default": "Not Applied",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "applied_on",
+   "fieldtype": "Datetime",
+   "label": "Applied On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "applied_by",
+   "fieldtype": "Link",
+   "label": "Applied By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_protection",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "hide_fields",
+   "fieldtype": "Check",
+   "label": "Hide Sensitive Fields",
+   "default": "1",
+   "description": "Only the roles below see the confirmed sensitive fields of this record type; others see the record without them."
+  },
+  {
+   "fieldname": "log_views",
+   "fieldtype": "Check",
+   "label": "Log Who Opens Each Record",
+   "default": "1",
+   "description": "Frappe's own view log, kept at least as long as DPDP Settings says."
+  },
+  {
+   "fieldname": "permlevel",
+   "fieldtype": "Int",
+   "label": "Permission Level Used",
+   "read_only": 1
+  },
+  {
+   "fieldname": "roles_section",
+   "fieldtype": "Section Break",
+   "label": "Who May See Them"
+  },
+  {
+   "fieldname": "allowed_roles",
+   "fieldtype": "Table MultiSelect",
+   "label": "Roles",
+   "options": "Field Protection Role",
+   "description": "For example HR Manager for Employee bank details. The roles must already be able to open the record."
+  },
+  {
+   "fieldname": "sensitive_fields",
+   "fieldtype": "Small Text",
+   "label": "Sensitive Fields",
+   "read_only": 1,
+   "description": "From the data map, worked out on each save."
+  },
+  {
+   "fieldname": "not_hidden",
+   "fieldtype": "Small Text",
+   "label": "Not Hidden",
+   "read_only": 1
+  },
+  {
+   "fieldname": "notes_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "applied_records",
+   "fieldtype": "Code",
+   "label": "Applied Records",
+   "read_only": 1,
+   "hidden": 1,
+   "options": "JSON"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-06 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Dpdpa",
+ "name": "Field Protection",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "create": 1,
+   "write": 1,
+   "share": 1,
+   "role": "System Manager"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "create": 1,
+   "write": 1,
+   "share": 1,
+   "role": "Data Protection Officer"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "DPDP Auditor"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

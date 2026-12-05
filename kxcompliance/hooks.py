@@ -167,6 +167,7 @@ scheduler_events = {
 		"kxcompliance.jobs.billing_overdue_reminders",
 		"kxcompliance.dpdpa.requests.run_daily",
 		"kxcompliance.dpdpa.erasure.run_daily",
+		"kxcompliance.dpdpa.safeguards.run_daily",
 	],
 	# 	"hourly": [
 	# 		"kxcompliance.tasks.hourly"
@@ -176,6 +177,7 @@ scheduler_events = {
 	],
 	"monthly": [
 		"kxcompliance.jobs.billing_monthly_drafts",
+		"kxcompliance.dpdpa.access_review.run_monthly",
 	],
 }
 

@@ -1,6 +1,6 @@
 # Dpdpa Module — User Manual
 
-How to set up and use the DPDP features of the KlyONIX Compliance app, as they stand after Phase 5 (6 December 2026).
+How to set up and use the DPDP features of the KlyONIX Compliance app, as they stand after Phase 6 (6 December 2026).
 
 ## Who this manual is for
 
@@ -23,7 +23,7 @@ A System Manager gives each person their DPDP role in Desk; the person then find
 2. In **Roles**, tick Data Protection Officer, Grievance Officer, Data Steward or DPDP Auditor, and save.
 3. The person signs out and in again, then clicks **DPDP** in the Desk sidebar.
 
-The workspace has shortcuts to DPDP Settings, Privacy Request (showing open ones), Personal Data Breach (showing unreported ones), Privacy Consent, this guide, and under **Know the data**: Personal Data Map (showing fields awaiting review), Processing Purpose (showing drafts), Data Processor and Personal Data Inventory; and under **Notice and consent**: Privacy Notice (showing drafts), Consent Record (showing consents in force) and Notice Campaign; and under **People's rights**: Data Principal and the public privacy page; and under **Retention and erasure**: Retention Rule (showing those switched on), Erasure Batch (showing those waiting) and Erasure Log.
+The workspace has shortcuts to DPDP Settings, Privacy Request (showing open ones), Personal Data Breach (showing unreported ones), Privacy Consent, this guide, and under **Know the data**: Personal Data Map (showing fields awaiting review), Processing Purpose (showing drafts), Data Processor and Personal Data Inventory; and under **Notice and consent**: Privacy Notice (showing drafts), Consent Record (showing consents in force) and Notice Campaign; and under **People's rights**: Data Principal and the public privacy page; and under **Retention and erasure**: Retention Rule (showing those switched on), Erasure Batch (showing those waiting) and Erasure Log; and under **Security safeguards**: Safeguard Check, Field Protection, Access Review and Record Views.
 
 ## Setting up DPDP Settings
 
@@ -251,6 +251,50 @@ A field that is the record's own name (for example a customer named after the pe
 
 **DPDP → Erasure Log** lists every record in every batch with its status (Erased, Kept, Failed, Cancelled), when, and its outcome. It holds no personal values, and is never deleted: it is the evidence the Rules ask for.
 
+## Security safeguards
+
+The company must protect personal data with reasonable security safeguards (section 8(5), Rule 6): controlled access, logs kept for a year, encryption, and oversight.
+
+**The daily Safeguard Check (DPO, auditors)**
+
+Each morning a Safeguard Check records whether the site keeps these safeguards; it changes nothing. Open **DPDP → Safeguard Check** and the latest one. Each row is **Pass**, **Warn** or **Fail**, with what was found and how to fix it:
+
+| Check | Passes when |
+| --- | --- |
+| Two-factor sign-in | It is on, and required for System Manager, Data Protection Officer, Grievance Officer, HR Manager and Accounts Manager |
+| Password strength | The password policy is on with a minimum score of 3 or 4 |
+| Lock-out after wrong passwords | Allow Consecutive Login Attempts is set |
+| Session length | Idle sessions end within 12 hours |
+| Logs kept a year | Activity Log, Route History, View Log and Access Log are not cleared before the days in DPDP Settings (365) |
+| Encrypted backups | The site configuration has a backup encryption key |
+| Encrypted connections | The site is served over HTTPS |
+| System Managers | At most three people hold the role |
+| Dormant accounts | Every enabled user has signed in within 90 days |
+| Developer mode, server scripts | Both are off |
+| Views of sensitive records logged | Every record type with confirmed sensitive data logs who opens it |
+
+When more checks fail than the day before, the DPO is notified. **Run Check Now** on the list runs it at once, for example after a fix.
+
+**Hiding sensitive fields (Data Protection Officer)**
+
+1. Open **DPDP → Field Protection → New** and choose the **Record Type**, for example Employee. Save: **Sensitive Fields** lists its confirmed sensitive fields from the data map, and **Not Hidden** those that will stay visible (mandatory fields, fields in child tables, fields already restricted).
+2. Under **Roles**, choose who may still see them, for example HR Manager. A role must already be able to open the record.
+3. Keep **Log Who Opens Each Record** ticked, and click **Apply**.
+
+Everyone else now sees the record without those fields, in forms, lists, reports and exports; the allowed roles see and edit them as before. To change the roles, click **Undo**, change them, and apply again. Undo removes exactly what Apply added. Note: Apply turns the record type's standard permissions into customised ones (as the Role Permission Manager does), so later app updates to its standard permissions do not apply until a System Manager resets them there.
+
+**Who opened what**
+
+**DPDP → Record Views** lists each opening of a protected record: who, which record, when. The DPO and auditors can read it.
+
+**The quarterly Access Review (Data Protection Officer)**
+
+On the first of January, April, July and October an Access Review lists every enabled user whose roles let them open a record type with sensitive data, with those roles and when they were last active; you get a task, due in 30 days. **Start This Quarter's Review** on the list makes it at once.
+
+1. For each user, set **Decision** to **Keep** or **Remove**.
+2. Click **Apply Decisions**: the listed roles are taken from each user marked Remove. You cannot remove your own access.
+3. Once every user has a decision, the review is **Completed** and kept as evidence.
+
 ## Personal data breaches
 
 Record a breach the moment it is found: the Board's 72-hour clock starts at discovery.
@@ -312,7 +356,6 @@ The company must be able to prove notice and consent (section 6(10)); these reco
 
 ## Coming in later phases
 
-- **Phase 6**: a daily safeguards check, field masking and access reviews.
 - **Phase 7**: a full breach workflow with clocks, notices and the Board report.
 - **Phase 8**: parental consent for employees' children.
 - **Phases 9 and 10**: dashboards, registers, Consent Manager link, training and go-live before 13 May 2027.

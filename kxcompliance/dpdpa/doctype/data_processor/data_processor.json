@@ -1,0 +1,261 @@
+{
+ "actions": [],
+ "autoname": "field:processor_name",
+ "creation": "2026-12-05 16:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "processor_name",
+  "supplier",
+  "status",
+  "ended_on",
+  "column_break_processor",
+  "data_location",
+  "cross_border",
+  "breach_contact_email",
+  "processing_section",
+  "services",
+  "purposes",
+  "categories",
+  "contract_section",
+  "contract_signed",
+  "contract_date",
+  "contract_end_date",
+  "contract_file",
+  "column_break_contract",
+  "clause_security",
+  "clause_breach",
+  "clause_erasure",
+  "clause_subprocessors",
+  "gaps",
+  "notes_section",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "processor_name",
+   "fieldtype": "Data",
+   "label": "Processor",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Supplier",
+   "options": "Supplier"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Active\nEnded",
+   "default": "Active",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "ended_on",
+   "fieldtype": "Date",
+   "label": "Ended On",
+   "depends_on": "eval:doc.status=='Ended'",
+   "mandatory_depends_on": "eval:doc.status=='Ended'"
+  },
+  {
+   "fieldname": "column_break_processor",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "data_location",
+   "fieldtype": "Link",
+   "label": "Data Stored In",
+   "options": "Country",
+   "default": "India",
+   "description": "Transfer outside India is allowed except to countries the government restricts (section 16)."
+  },
+  {
+   "fieldname": "cross_border",
+   "fieldtype": "Check",
+   "label": "Outside India",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "breach_contact_email",
+   "fieldtype": "Data",
+   "label": "Breach Contact Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "processing_section",
+   "fieldtype": "Section Break",
+   "label": "What They Do"
+  },
+  {
+   "fieldname": "services",
+   "fieldtype": "Small Text",
+   "label": "Services",
+   "reqd": 1,
+   "description": "What they do with the company's personal data."
+  },
+  {
+   "fieldname": "purposes",
+   "fieldtype": "Table MultiSelect",
+   "label": "Purposes",
+   "options": "Data Processor Purpose",
+   "reqd": 1
+  },
+  {
+   "fieldname": "categories",
+   "fieldtype": "Table MultiSelect",
+   "label": "Personal Data Shared",
+   "options": "Data Processor Category",
+   "reqd": 1
+  },
+  {
+   "fieldname": "contract_section",
+   "fieldtype": "Section Break",
+   "label": "Contract"
+  },
+  {
+   "fieldname": "contract_signed",
+   "fieldtype": "Check",
+   "label": "Contract Signed",
+   "description": "Section 8(2): a processor may act for the company only under a valid contract."
+  },
+  {
+   "fieldname": "contract_date",
+   "fieldtype": "Date",
+   "label": "Signed On",
+   "depends_on": "contract_signed",
+   "mandatory_depends_on": "contract_signed"
+  },
+  {
+   "fieldname": "contract_end_date",
+   "fieldtype": "Date",
+   "label": "Valid Until",
+   "depends_on": "contract_signed"
+  },
+  {
+   "fieldname": "contract_file",
+   "fieldtype": "Attach",
+   "label": "Contract",
+   "depends_on": "contract_signed"
+  },
+  {
+   "fieldname": "column_break_contract",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "clause_security",
+   "fieldtype": "Check",
+   "label": "Keeps Reasonable Security Safeguards",
+   "description": "Section 8(5), Rule 6"
+  },
+  {
+   "fieldname": "clause_breach",
+   "fieldtype": "Check",
+   "label": "Tells Us of a Breach Without Delay",
+   "description": "Section 8(6), Rule 7"
+  },
+  {
+   "fieldname": "clause_erasure",
+   "fieldtype": "Check",
+   "label": "Erases the Data When the Work Ends",
+   "description": "Section 8(7)"
+  },
+  {
+   "fieldname": "clause_subprocessors",
+   "fieldtype": "Check",
+   "label": "Uses Sub-processors Only With Our Approval"
+  },
+  {
+   "fieldname": "gaps",
+   "fieldtype": "Small Text",
+   "label": "Gaps",
+   "read_only": 1,
+   "in_list_view": 1,
+   "description": "What the contract still lacks, worked out on each save."
+  },
+  {
+   "fieldname": "notes_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-05 16:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Dpdpa",
+ "name": "Data Processor",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "share": 1,
+   "write": 1,
+   "role": "System Manager"
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "share": 1,
+   "write": 1,
+   "role": "Data Protection Officer"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Data Steward"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "DPDP Auditor"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Grievance Officer"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Compliance Manager"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "processor_name",
+ "track_changes": 1
+}

@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"id\": \"hdr\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">DPDP Act compliance</span>\", \"col\": 12}}, {\"id\": \"hdr-guide\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\">Guides</span>\", \"col\": 12}}, {\"id\": \"sc-summary\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Summary Note\", \"col\": 3}}, {\"id\": \"sc-manual\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"User Manual\", \"col\": 3}}, {\"id\": \"sp-guide\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"sc-settings\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"DPDP Settings\", \"col\": 3}}, {\"id\": \"sc-requests\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Privacy Request\", \"col\": 3}}, {\"id\": \"sc-breaches\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Personal Data Breach\", \"col\": 3}}, {\"id\": \"sc-consents\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Privacy Consent\", \"col\": 3}}, {\"id\": \"sp0\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"card-setup\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}, {\"id\": \"card-people\", \"type\": \"card\", \"data\": {\"card_name\": \"Requests and Consent\", \"col\": 4}}, {\"id\": \"card-breach\", \"type\": \"card\", \"data\": {\"card_name\": \"Breaches\", \"col\": 4}}]",
+ "content": "[{\"id\": \"hdr\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">DPDP Act compliance</span>\", \"col\": 12}}, {\"id\": \"hdr-guide\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\">Guides</span>\", \"col\": 12}}, {\"id\": \"sc-summary\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Summary Note\", \"col\": 3}}, {\"id\": \"sc-manual\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"User Manual\", \"col\": 3}}, {\"id\": \"sp-guide\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"sc-settings\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"DPDP Settings\", \"col\": 3}}, {\"id\": \"sc-requests\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Privacy Request\", \"col\": 3}}, {\"id\": \"sc-breaches\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Personal Data Breach\", \"col\": 3}}, {\"id\": \"sc-consents\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Privacy Consent\", \"col\": 3}}, {\"id\": \"sp0\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"hdr-data\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\">Know the data</span>\", \"col\": 12}}, {\"id\": \"sc-fields\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Personal Data Map\", \"col\": 3}}, {\"id\": \"sc-purposes\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Processing Purpose\", \"col\": 3}}, {\"id\": \"sc-processors\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Data Processor\", \"col\": 3}}, {\"id\": \"sc-inventory\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Personal Data Inventory\", \"col\": 3}}, {\"id\": \"sp-data\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"card-setup\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}, {\"id\": \"card-people\", \"type\": \"card\", \"data\": {\"card_name\": \"Requests and Consent\", \"col\": 4}}, {\"id\": \"card-breach\", \"type\": \"card\", \"data\": {\"card_name\": \"Breaches\", \"col\": 4}}, {\"id\": \"card-data\", \"type\": \"card\", \"data\": {\"card_name\": \"Know the Data\", \"col\": 4}}]",
  "creation": "2026-12-05 12:00:00.000000",
  "custom_blocks": [],
  "docstatus": 0,
@@ -79,9 +79,78 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Know the Data",
+   "link_count": 6,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Personal Data Field",
+   "link_count": 0,
+   "link_to": "Personal Data Field",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Personal Data Inventory",
+   "link_count": 0,
+   "link_to": "Personal Data Inventory",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Processing Purpose",
+   "link_count": 0,
+   "link_to": "Processing Purpose",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Data Processor",
+   "link_count": 0,
+   "link_to": "Data Processor",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Personal Data Category",
+   "link_count": 0,
+   "link_to": "Personal Data Category",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Data Principal Type",
+   "link_count": 0,
+   "link_to": "Data Principal Type",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
   }
  ],
- "modified": "2026-12-05 14:00:00.000000",
+ "modified": "2026-12-05 16:00:00.000000",
  "modified_by": "Administrator",
  "module": "Dpdpa",
  "name": "DPDP",
@@ -153,6 +222,35 @@
    "label": "User Manual",
    "type": "URL",
    "url": "/app/dpdp-guide/manual"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "label": "Personal Data Map",
+   "link_to": "Personal Data Field",
+   "stats_filter": "[[\"Personal Data Field\",\"status\",\"=\",\"Proposed\"]]",
+   "type": "DocType"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "List",
+   "label": "Processing Purpose",
+   "link_to": "Processing Purpose",
+   "stats_filter": "[[\"Processing Purpose\",\"status\",\"=\",\"Draft\"]]",
+   "type": "DocType"
+  },
+  {
+   "color": "Pink",
+   "doc_view": "List",
+   "label": "Data Processor",
+   "link_to": "Data Processor",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "label": "Personal Data Inventory",
+   "link_to": "Personal Data Inventory",
+   "type": "Report"
   }
  ],
  "title": "DPDP"

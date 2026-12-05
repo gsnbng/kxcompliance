@@ -169,9 +169,9 @@ scheduler_events = {
 	# 	"hourly": [
 	# 		"kxcompliance.tasks.hourly"
 	# 	],
-	# 	"weekly": [
-	# 		"kxcompliance.tasks.weekly"
-	# 	],
+	"weekly": [
+		"kxcompliance.dpdpa.data_map.scan_weekly",
+	],
 	"monthly": [
 		"kxcompliance.jobs.billing_monthly_drafts",
 	],

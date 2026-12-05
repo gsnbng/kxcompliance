@@ -1,7 +1,8 @@
 # Copyright (c) 2026, KlyONIX Tech Consulting Pvt Ltd and contributors
 # For license information, please see license.txt
 
-"""Setting up the Dpdpa module: its roles and the defaults of DPDP Settings."""
+"""Setting up the Dpdpa module: its roles, the defaults of DPDP Settings, the starting entries of the
+data map, and a first scan for personal data."""
 
 import frappe
 
@@ -32,9 +33,14 @@ SETTINGS_DEFAULTS = {
 
 
 def set_up():
+	# Imported here: both import this module's role names.
+	from kxcompliance.dpdpa import catalogue, data_map
+
 	for role in ROLES:
 		create_role(role, desk_access=1)
 	set_settings_defaults()
+	catalogue.seed()
+	data_map.scan()
 
 
 def set_settings_defaults():

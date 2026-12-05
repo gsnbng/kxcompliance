@@ -2,7 +2,7 @@
 
 *As of 5 December 2026*
 
-The Dpdpa module is the part of the KlyONIX Compliance app that runs the company's compliance with the Digital Personal Data Protection Act, 2023 and the DPDP Rules, 2025, whose duties become enforceable on **13 May 2027**. Phase 1 of 10 is installed and tested: the module, its four roles, DPDP Settings with the legal timelines, and this DPDP workspace. They work alongside the app's existing privacy notice, privacy requests and breach log.
+The Dpdpa module is the part of the KlyONIX Compliance app that runs the company's compliance with the Digital Personal Data Protection Act, 2023 and the DPDP Rules, 2025, whose duties become enforceable on **13 May 2027**. Phases 1 and 2 of 10 are installed and tested. Phase 1 set up the module, its four roles, DPDP Settings with the legal timelines, and this DPDP workspace. Phase 2 maps the company's personal data: which field of which record holds whose data, why, on what lawful ground, for how long, and which vendors receive it. They work alongside the app's existing privacy notice, privacy requests and breach log.
 
 ## What is available today
 
@@ -16,7 +16,11 @@ The Dpdpa module is the part of the KlyONIX Compliance app that runs the company
 | Reminder-email addresses erased after a set period (at least 365 days) | Settings → Privacy | Automatic, daily | Rules 6, 8 |
 | **New:** DPDP Settings — fiduciary details, published contact, grievance officer, legal timelines that can be tightened but not relaxed | Desk → DPDP workspace | Data Protection Officer | s.8(9), Rules 6–9, 14 |
 | **New:** roles — Data Protection Officer, Grievance Officer, Data Steward, DPDP Auditor — with access to requests, breaches and consents | Desk → User → Roles | System Manager assigns | s.8(4) |
-| **New:** DPDP workspace bringing settings, requests, consents, breaches and this guide together | Desk sidebar | DPDP roles, Compliance Managers | — |
+| DPDP workspace bringing settings, requests, consents, breaches, the data map and this guide together | Desk sidebar | DPDP roles, Compliance Managers | — |
+| **Phase 2:** personal-data map — a scan of every DocType proposed 452 fields that hold personal data, each with its category, whose data it is and its purpose; Data Stewards confirm or dismiss each | DPDP → Personal Data Map | Data Stewards review; DPO oversees | s.5, s.8(1), Rule 3 |
+| **Phase 2:** processing purposes — 11 drafts with lawful ground and retention period, for the DPO to approve | DPDP → Processing Purpose | Data Protection Officer | s.4, s.6, s.7, s.8(7) |
+| **Phase 2:** register of data processors (vendors) with contract checks | DPDP → Data Processor | Data Protection Officer | s.8(2), s.16 |
+| **Phase 2:** Personal Data Inventory — the company's record of processing | DPDP → Personal Data Inventory | All DPDP roles | s.8(1), s.10 |
 
 ## Decisions taken on 5 December 2026
 
@@ -33,11 +37,10 @@ The Dpdpa module is the part of the KlyONIX Compliance app that runs the company
 
 ## What comes next
 
-Nine phases remain, each ending with a demonstration and sign-off before the next begins. Building finishes in April 2027, leaving May for training and a mock audit.
+Eight phases remain, each ending with a demonstration and sign-off before the next begins. Building finishes in April 2027, leaving May for training and a mock audit.
 
 | Phase | Weeks of build | What it delivers |
 | --- | --- | --- |
-| 2. Know the data | 3 | Personal-data map of every field in the ERP, processing purposes with lawful ground and retention, vendor (processor) register, data inventory report |
 | 3. Notice and consent | 3 | Notices per audience, purpose and language; a consent ledger that cannot be edited; re-notice to people whose data pre-dates the Act |
 | 4. Rights requests | 3 | One record per person across the ERP; public `/privacy` request form with emailed code; access answers generated from the data map; reminders at 60 and 80 days |
 | 5. Retention and erasure | 2 | Daily retention run, 48-hour notice before erasure, anonymisation per field, erasure log, tasks for vendors |
@@ -52,6 +55,9 @@ Nine phases remain, each ending with a demonstration and sign-off before the nex
 - Appoint the Data Protection Officer (or the person answering for the company) and the grievance officer, and give their published email and phone. The app's privacy notice currently names **Administrator** (admin@example.com) as grievance officer.
 - Set the retention period for employees' GPS check-in locations, and confirm they are captured only at check-in on outstation duty, not tracked continuously.
 - Confirm the company has not been notified as a Significant Data Fiduciary.
-- Name a Data Steward in each department before Phase 2 starts; they confirm what personal data their team holds.
+- Name a Data Steward in each department and set them on the purposes they own; they confirm the 452 proposed fields.
+- Approve the 11 processing purposes, after checking each lawful ground and retention period. They were proposed from the Act and common Indian record-keeping laws.
+- List the vendors who receive personal data (payroll bureau, cloud host, courier, insurer, background-check agency and so on) and check their contracts.
+- Decide where employees' children's names and ages are kept: the ERP has no field for them today, only Employee → Family Background (free text) and No. of Dependents.
 - Choose whether to work with a registered Consent Manager; until then that part of Phase 9 waits.
-- Sign off Phase 1 so Phase 2 can begin.
+- Sign off Phase 2 so Phase 3 can begin.

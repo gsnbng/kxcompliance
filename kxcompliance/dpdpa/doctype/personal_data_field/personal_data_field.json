@@ -1,0 +1,272 @@
+{
+ "actions": [],
+ "creation": "2026-12-05 16:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "reference_doctype",
+  "fieldname",
+  "field_label",
+  "fieldtype",
+  "column_break_field",
+  "module",
+  "in_child_table",
+  "field_missing",
+  "map_section",
+  "status",
+  "category",
+  "sensitive",
+  "data_principal_type",
+  "column_break_map",
+  "processing_purpose",
+  "data_steward",
+  "erasure_action",
+  "review_section",
+  "found_by",
+  "match_reason",
+  "column_break_review",
+  "confirmed_by",
+  "confirmed_on",
+  "notes_section",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "reference_doctype",
+   "fieldtype": "Link",
+   "label": "DocType",
+   "options": "DocType",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "fieldname",
+   "fieldtype": "Data",
+   "label": "Field Name",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "field_label",
+   "fieldtype": "Data",
+   "label": "Field",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "fieldtype",
+   "fieldtype": "Data",
+   "label": "Field Type",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_field",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "module",
+   "fieldtype": "Link",
+   "label": "Module",
+   "options": "Module Def",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "in_child_table",
+   "fieldtype": "Check",
+   "label": "In a Child Table",
+   "read_only": 1
+  },
+  {
+   "fieldname": "field_missing",
+   "fieldtype": "Check",
+   "label": "Field No Longer Exists",
+   "read_only": 1,
+   "description": "The last scan did not find this field: a customisation or an update removed it."
+  },
+  {
+   "fieldname": "map_section",
+   "fieldtype": "Section Break",
+   "label": "What It Holds"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Proposed\nConfirmed\nNot Personal Data",
+   "default": "Proposed",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Link",
+   "label": "Category",
+   "options": "Personal Data Category",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "sensitive",
+   "fieldtype": "Check",
+   "label": "Sensitive",
+   "fetch_from": "category.sensitive",
+   "read_only": 1
+  },
+  {
+   "fieldname": "data_principal_type",
+   "fieldtype": "Link",
+   "label": "Whose Data",
+   "options": "Data Principal Type",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "column_break_map",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "processing_purpose",
+   "fieldtype": "Link",
+   "label": "Purpose",
+   "options": "Processing Purpose",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "data_steward",
+   "fieldtype": "Link",
+   "label": "Data Steward",
+   "options": "User",
+   "fetch_from": "processing_purpose.data_steward",
+   "read_only": 1
+  },
+  {
+   "fieldname": "erasure_action",
+   "fieldtype": "Select",
+   "label": "On Erasure",
+   "options": "\nBlank\nAnonymise\nKeep (required by law)",
+   "fetch_from": "category.default_erasure_action",
+   "fetch_if_empty": 1,
+   "description": "Used from Phase 5, when the retention period ends or a person asks for erasure."
+  },
+  {
+   "fieldname": "review_section",
+   "fieldtype": "Section Break",
+   "label": "Review"
+  },
+  {
+   "fieldname": "found_by",
+   "fieldtype": "Select",
+   "label": "Found By",
+   "options": "Added by hand\nScan",
+   "default": "Added by hand",
+   "read_only": 1
+  },
+  {
+   "fieldname": "match_reason",
+   "fieldtype": "Data",
+   "label": "Why It Was Proposed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_review",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "confirmed_by",
+   "fieldtype": "Link",
+   "label": "Reviewed By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "confirmed_on",
+   "fieldtype": "Datetime",
+   "label": "Reviewed On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "notes_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-05 17:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Dpdpa",
+ "name": "Personal Data Field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "share": 1,
+   "write": 1,
+   "role": "System Manager"
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "share": 1,
+   "write": 1,
+   "role": "Data Protection Officer"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "create": 1,
+   "write": 1,
+   "role": "Data Steward"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "DPDP Auditor"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Grievance Officer"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Compliance Manager"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "field_label",
+ "track_changes": 1
+}

@@ -1,6 +1,6 @@
 # Dpdpa Module — User Manual
 
-How to set up and use the DPDP features of the KlyONIX Compliance app, as they stand after Phase 1 (5 December 2026).
+How to set up and use the DPDP features of the KlyONIX Compliance app, as they stand after Phase 2 (5 December 2026).
 
 ## Who this manual is for
 
@@ -10,8 +10,8 @@ Each person sees only what their role allows. A System Manager gives the roles.
 | --- | --- | --- |
 | Data Protection Officer | The person accountable for the DPDP programme | Keeps DPDP Settings; records and reports breaches; sees all requests and consents |
 | Grievance Officer | The person who answers people's requests | Answers privacy requests within the deadline |
-| Data Steward | One person per department | Will confirm what personal data their team holds (from Phase 2) |
-| DPDP Auditor | Internal audit, Company Secretary | Reads settings, requests, breaches and consents; changes nothing |
+| Data Steward | One person per department | Confirms which fields hold personal data for the purposes they own |
+| DPDP Auditor | Internal audit, Company Secretary | Reads settings, requests, breaches, consents and the data map; changes nothing |
 | Compliance Manager | The app's existing managers | Edits the privacy notice; answers requests and records breaches in the app; reads DPDP Settings |
 | Every user | Staff and client logins of the app | Reads and accepts the notice, asks about their data, withdraws consent |
 
@@ -23,7 +23,7 @@ A System Manager gives each person their DPDP role in Desk; the person then find
 2. In **Roles**, tick Data Protection Officer, Grievance Officer, Data Steward or DPDP Auditor, and save.
 3. The person signs out and in again, then clicks **DPDP** in the Desk sidebar.
 
-The workspace has shortcuts to DPDP Settings, Privacy Request (showing open ones), Personal Data Breach (showing unreported ones), Privacy Consent, and this guide.
+The workspace has shortcuts to DPDP Settings, Privacy Request (showing open ones), Personal Data Breach (showing unreported ones), Privacy Consent, this guide, and under **Know the data**: Personal Data Map (showing fields awaiting review), Processing Purpose (showing drafts), Data Processor and Personal Data Inventory.
 
 ## Setting up DPDP Settings
 
@@ -49,6 +49,58 @@ The Data Protection Officer fills DPDP Settings once, before the privacy page go
 | Significant Data Fiduciary | Notified as a Significant Data Fiduciary | Tick only if the government has notified the company; then give the date and reference |
 
 A timeline can be made stricter but never looser than the law: saving 91 days, for example, is refused with the rule that sets the limit. Every change to DPDP Settings is kept in its history.
+
+## Knowing the data
+
+The company must be able to say what personal data it holds, about whom, why, and for how long (sections 5 and 8). Four records hold the answer; every change to them is kept in their history.
+
+| Record | What it is | Who keeps it |
+| --- | --- | --- |
+| Processing Purpose | Why data is held, the lawful ground, whose data, and how long it is kept | Data Protection Officer |
+| Personal Data Field | One field of one record type, such as Employee → PAN, with its category, whose data and purpose | Data Stewards |
+| Data Processor | A vendor that handles personal data for the company, with its contract checks | Data Protection Officer |
+| Personal Data Category, Data Principal Type | The lists of kinds of data and kinds of people | Data Protection Officer |
+
+**Approving the purposes (Data Protection Officer)**
+
+Eleven purposes arrive as drafts, from employment and payroll to sales, marketing and app sign-in. For each:
+
+1. Open **DPDP → Processing Purpose** and select it.
+2. Check the **Lawful Ground**: consent (s.6), a parent's consent for children (s.9), or one of the legitimate uses in section 7, such as employment (s.7(i)).
+3. Check **What It Is For**: people will read it in the privacy notice from Phase 3.
+4. Set **Keep For**, **Counted From** and **Why This Long**. Left empty, the period counts as undecided. The outstation-location purpose is empty until management decides.
+5. Set the **Data Steward** who confirms its fields.
+6. Set **Status** to **Approved** and save. Only the Data Protection Officer (or a System Manager) can approve.
+
+If a purpose covers people who may be children, such as employees' family members, saving shows a reminder that a parent's verifiable consent is needed.
+
+**Confirming the map (Data Stewards)**
+
+A scan of every record type proposed the fields that look personal from their names and types. Each starts as **Proposed**.
+
+1. Open **DPDP → Personal Data Map**. Filter by Purpose, Data Steward or DocType to see your share.
+2. For each field, check **Category**, **Whose Data** and **Purpose**; change any that are wrong.
+3. Set **Status** to **Confirmed**, or **Not Personal Data** if it holds none (for example an office's own address or a company's GSTIN).
+4. To do many at once, tick them in the list, choose **Actions → Edit**, and set Status.
+
+A field cannot be confirmed until it has a category, whose data and a purpose. The reviewer and time are recorded. If you know of a field the scan missed, click **New**, choose the DocType and field name, and fill in the rest.
+
+The scan runs again every week to catch fields added by customisations and updates. The Data Protection Officer can also run it at once from **Scan for Personal Data** on the list. It never changes a field already reviewed; it marks fields that have been removed as **Field Removed**.
+
+**Recording vendors (Data Protection Officer)**
+
+A vendor that handles personal data for the company is a Data Processor, and may do so only under a valid contract (section 8(2)).
+
+1. Open **DPDP → Data Processor → New**.
+2. Enter the processor's name, the Supplier record if there is one, what they do, the purposes they serve and the kinds of data they receive.
+3. Set **Data Stored In** to the country where they keep it. Anywhere other than India is marked **Outside India** (section 16).
+4. Under **Contract**, tick **Contract Signed**, give the dates, attach it, and tick each clause it contains.
+
+**Gaps** lists what the contract still lacks: no signed contract, a missing clause, no attachment, or an expired contract.
+
+**The Personal Data Inventory**
+
+Open **DPDP → Personal Data Inventory**. It is the company's record of processing: each field in the map with its purpose, lawful ground, whose data, category, retention period, the vendors it is shared with, and who reviewed it. The tiles at the top count fields confirmed and awaiting review, purposes not yet approved or without a retention period, and vendors with contract gaps. Filter by purpose, whose data, category or DocType, or show sensitive fields only. Export it from the menu for auditors.
 
 ## The privacy notice and consent
 
@@ -151,7 +203,6 @@ The company must be able to prove notice and consent (section 6(10)); these reco
 
 ## Coming in later phases
 
-- **Phase 2**: a map of every field holding personal data, the purposes and lawful grounds, retention periods, and a register of vendors who process data.
 - **Phase 3**: notices per purpose and language, a consent ledger for everyone, and re-notice for data held from before the Act.
 - **Phase 4**: the public `/privacy` page with an emailed code, one record per person, generated access answers, and reminders at 60 and 80 days.
 - **Phase 5**: automatic erasure with 48 hours' notice, and an erasure log.

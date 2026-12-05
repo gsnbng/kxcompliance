@@ -1,0 +1,202 @@
+{
+ "actions": [],
+ "autoname": "field:purpose_name",
+ "creation": "2026-12-05 16:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "purpose_name",
+  "status",
+  "lawful_ground",
+  "column_break_purpose",
+  "data_steward",
+  "approved_by",
+  "approved_on",
+  "section_break_description",
+  "description",
+  "data_principals",
+  "retention_section",
+  "retention_period",
+  "retention_unit",
+  "column_break_retention",
+  "retention_from",
+  "retention_basis"
+ ],
+ "fields": [
+  {
+   "fieldname": "purpose_name",
+   "fieldtype": "Data",
+   "label": "Purpose",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nApproved\nRetired",
+   "default": "Draft",
+   "description": "Only the Data Protection Officer approves. Approved purposes appear in notices from Phase 3.",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "lawful_ground",
+   "fieldtype": "Select",
+   "label": "Lawful Ground",
+   "options": "\nConsent (s.6)\nConsent of parent or guardian (s.9)\nVoluntarily provided for a specified purpose (s.7(a))\nLegal obligation to disclose to the State (s.7(d))\nCourt order or judgment (s.7(e))\nMedical emergency (s.7(f))\nEmployment (s.7(i))",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "column_break_purpose",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "data_steward",
+   "fieldtype": "Link",
+   "label": "Data Steward",
+   "options": "User",
+   "description": "Confirms the fields that serve this purpose.",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "label": "Approved By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "approved_on",
+   "fieldtype": "Datetime",
+   "label": "Approved On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_description",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "What It Is For",
+   "reqd": 1,
+   "description": "In plain words, as people will read it in the privacy notice."
+  },
+  {
+   "fieldname": "data_principals",
+   "fieldtype": "Table MultiSelect",
+   "label": "Whose Data",
+   "options": "Processing Purpose Principal",
+   "reqd": 1
+  },
+  {
+   "fieldname": "retention_section",
+   "fieldtype": "Section Break",
+   "label": "Retention"
+  },
+  {
+   "fieldname": "retention_period",
+   "fieldtype": "Int",
+   "label": "Keep For",
+   "description": "Left empty, the period is not yet decided and the inventory shows it as a gap."
+  },
+  {
+   "fieldname": "retention_unit",
+   "fieldtype": "Select",
+   "label": "Unit",
+   "options": "Years\nMonths\nDays",
+   "default": "Years"
+  },
+  {
+   "fieldname": "column_break_retention",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "retention_from",
+   "fieldtype": "Select",
+   "label": "Counted From",
+   "options": "When the relationship ends\nWhen collected\nLast activity",
+   "default": "When the relationship ends"
+  },
+  {
+   "fieldname": "retention_basis",
+   "fieldtype": "Small Text",
+   "label": "Why This Long",
+   "description": "The law or business need that sets the period, for example Companies Act 2013 s.128(5)."
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-05 16:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Dpdpa",
+ "name": "Processing Purpose",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "share": 1,
+   "write": 1,
+   "role": "System Manager"
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "share": 1,
+   "write": 1,
+   "role": "Data Protection Officer"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Data Steward"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "DPDP Auditor"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Grievance Officer"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Compliance Manager"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "purpose_name",
+ "track_changes": 1
+}

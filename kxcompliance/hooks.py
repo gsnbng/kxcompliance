@@ -169,15 +169,16 @@ scheduler_events = {
 		"kxcompliance.dpdpa.erasure.run_daily",
 		"kxcompliance.dpdpa.safeguards.run_daily",
 	],
-	# 	"hourly": [
-	# 		"kxcompliance.tasks.hourly"
-	# 	],
+	"hourly": [
+		"kxcompliance.dpdpa.breach.run_hourly",
+	],
 	"weekly": [
 		"kxcompliance.dpdpa.data_map.scan_weekly",
 	],
 	"monthly": [
 		"kxcompliance.jobs.billing_monthly_drafts",
 		"kxcompliance.dpdpa.access_review.run_monthly",
+		"kxcompliance.dpdpa.breach.run_monthly",
 	],
 }
 
@@ -312,6 +313,11 @@ doc_events = {
 		"on_update": "kxcompliance.dpdpa.contact.from_compliance_settings",
 	},
 	# Requests about people's data: their person, deadline, nominee and grievance officer (dpdpa/requests.py).
+	# A breach's clocks, and the DPO told at once (dpdpa/breach.py).
+	"Personal Data Breach": {
+		"validate": "kxcompliance.dpdpa.breach.validate",
+		"after_insert": "kxcompliance.dpdpa.breach.after_insert",
+	},
 	"Privacy Request": {
 		"before_insert": "kxcompliance.dpdpa.requests.before_insert",
 		"validate": "kxcompliance.dpdpa.requests.validate",

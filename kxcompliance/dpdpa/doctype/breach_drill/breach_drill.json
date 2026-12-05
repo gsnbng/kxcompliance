@@ -1,0 +1,146 @@
+{
+ "actions": [],
+ "autoname": "format:BD-{quarter}",
+ "creation": "2026-12-06 14:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "quarter",
+  "status",
+  "drill_date",
+  "column_break_drill",
+  "due_by",
+  "minutes_to_intimation",
+  "met_cert_in_clock",
+  "scenario_section",
+  "scenario",
+  "participants",
+  "findings",
+  "actions"
+ ],
+ "fields": [
+  {
+   "fieldname": "quarter",
+   "fieldtype": "Data",
+   "label": "Quarter",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Planned\nDone",
+   "default": "Planned",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "drill_date",
+   "fieldtype": "Date",
+   "label": "Held On",
+   "in_list_view": 1,
+   "mandatory_depends_on": "eval:doc.status=='Done'"
+  },
+  {
+   "fieldname": "column_break_drill",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "due_by",
+   "fieldtype": "Date",
+   "label": "Hold By"
+  },
+  {
+   "fieldname": "minutes_to_intimation",
+   "fieldtype": "Int",
+   "label": "Minutes to a Board Intimation",
+   "description": "How long the team took, from the alarm to a draft the DPO could send."
+  },
+  {
+   "fieldname": "met_cert_in_clock",
+   "fieldtype": "Check",
+   "label": "Would Have Met the 6-Hour CERT-In Clock"
+  },
+  {
+   "fieldname": "scenario_section",
+   "fieldtype": "Section Break",
+   "label": "The Exercise"
+  },
+  {
+   "fieldname": "scenario",
+   "fieldtype": "Small Text",
+   "label": "Scenario",
+   "description": "For example: a laptop with salary sheets is stolen; an employee emails customer data to a personal address."
+  },
+  {
+   "fieldname": "participants",
+   "fieldtype": "Small Text",
+   "label": "Who Took Part"
+  },
+  {
+   "fieldname": "findings",
+   "fieldtype": "Small Text",
+   "label": "What Went Well and What Did Not",
+   "mandatory_depends_on": "eval:doc.status=='Done'"
+  },
+  {
+   "fieldname": "actions",
+   "fieldtype": "Small Text",
+   "label": "Actions Agreed"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-06 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Dpdpa",
+ "name": "Breach Drill",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "create": 1,
+   "write": 1,
+   "share": 1,
+   "role": "System Manager"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "create": 1,
+   "write": 1,
+   "share": 1,
+   "role": "Data Protection Officer"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "DPDP Auditor"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Compliance Manager"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

@@ -1,6 +1,6 @@
 # Dpdpa Module — User Manual
 
-How to set up and use the DPDP features of the KlyONIX Compliance app, as they stand after Phase 6 (6 December 2026).
+How to set up and use the DPDP features of the KlyONIX Compliance app, as they stand after Phase 7 (6 December 2026).
 
 ## Who this manual is for
 
@@ -297,26 +297,40 @@ On the first of January, April, July and October an Access Review lists every en
 
 ## Personal data breaches
 
-Record a breach the moment it is found: the Board's 72-hour clock starts at discovery.
+Record a breach the moment it is found: every clock starts at discovery, and every breach is reported, whatever its size.
 
 **Recording it (Data Protection Officer, Compliance Manager)**
 
-1. In the app, open **Settings → Breaches → New**; or in Desk, **DPDP → Personal Data Breach → New**.
-2. Enter a title, when it was discovered, how many people are affected, what happened, what data was affected and what has been done.
-3. Save. The record shows when the Board's report is due: 72 hours after discovery.
-
-The status moves on as you record each step: **Board not told** until Board Reported On is filled, then **People not told** until People Informed On is filled, then **Reported**.
+1. In Desk, open **DPDP → Personal Data Breach → New** (or in the app, **Settings → Breaches → New**).
+2. Enter a title, when it was discovered and what happened. Leave **A Cyber Incident** ticked unless it was not one (for example papers lost in transit).
+3. Save. The record shows **Report to CERT-In By** (6 hours after discovery) and **Report to the Board By** (72 hours), from DPDP Settings. The Data Protection Officer is notified at once with both deadlines, and again two hours before the CERT-In deadline and a day before the Board's, if they have not been met.
+4. As you learn more, fill in where it happened, when it ended, how and why, the likely consequences for people, what has been done, what people can do, who caused it, and how a repeat will be prevented.
 
 **What to do, and when**
 
-| When | What | To whom |
-| --- | --- | --- |
-| Within 6 hours | Report a cyber incident | CERT-In, under its directions of 28 April 2022 |
-| Without delay | First intimation: what happened, when, and the likely impact | Data Protection Board |
-| Without delay | Notice in plain language | Each affected person |
-| Within 72 hours | Detailed report: facts, causes, measures taken, findings on who was responsible, steps to prevent a repeat, and the notices sent | Data Protection Board |
+| When | What | To whom | Recorded in |
+| --- | --- | --- | --- |
+| Within 6 hours | Report a cyber incident | CERT-In, under its directions of 28 April 2022 | CERT-In Told On, CERT-In Reference |
+| Without delay | First intimation: what happened, when, where, how many people, the likely impact | Data Protection Board | Board First Told On |
+| Without delay | Notice in plain language | Each affected person | People Affected Told On (filled when notices are sent) |
+| Within 72 hours | Detailed report: facts, causes, measures taken, findings on who caused it, steps to prevent a repeat, and the notices sent | Data Protection Board | Board Told On |
 
-The notice to each person says what happened (its nature, extent, time and place), its likely consequences for them, what the company has done to reduce harm, what they can do to protect themselves, and whom to contact. Every breach is reported; there is no minimum size.
+The status moves on as you record each step: **Board not told** until Board Told On (the detailed report) is filled, then **People not told** until People Affected Told On is filled, then **Reported**.
+
+**Drafting the reports to the Board**
+
+Under **Board**, click **Write Board Intimation** for the first intimation, or **Write Board Report** for the detailed report. Each is drafted from the record, into Reports to the Board; check and complete it, send it to the Board as it directs, and record when.
+
+**Telling the people affected (Data Protection Officer)**
+
+1. Under **Telling the People Affected**, add a row for each kind of record affected (Employee, Customer, Contact, Lead, Supplier, Job Applicant or User) and say which: all records, those changed between two dates, or one record.
+2. Under **People**, click **Prepare Notices**. Each person becomes a Breach Notice; an email address is sent to once, and people without one are listed as **No Email**, to be told another way. If People Affected was empty, it is filled with the number.
+3. Fill in Likely Consequences for People, Measures Taken and What People Can Do: the notice cannot go without them (Rule 7(1)).
+4. Click **Send Notices**. Each person gets a plain-language email: what happened, when and where, what data, what it may mean for them, what the company has done, what they can do, and whom to contact. People Affected Told On is filled, and **Notices** lists each one sent.
+
+**Breach drills**
+
+Each quarter a **Breach Drill** is planned, with a task for the Data Protection Officer due in 60 days. Hold a tabletop exercise on a likely scenario, then record when it was held, how long the team took to a draft Board intimation, whether the 6-hour CERT-In clock would have been met, what went well and what did not, and the actions agreed; set it to **Done**.
 
 ## Records kept as evidence
 
@@ -356,6 +370,5 @@ The company must be able to prove notice and consent (section 6(10)); these reco
 
 ## Coming in later phases
 
-- **Phase 7**: a full breach workflow with clocks, notices and the Board report.
 - **Phase 8**: parental consent for employees' children.
 - **Phases 9 and 10**: dashboards, registers, Consent Manager link, training and go-live before 13 May 2027.

@@ -7,17 +7,38 @@
   "title",
   "discovered_on",
   "board_due_by",
+  "is_cyber_incident",
+  "cert_in_due_by",
   "column_break_status",
   "status",
   "people_affected",
   "section_what",
   "description",
+  "breach_location",
+  "breach_ended_on",
+  "cause",
+  "likely_consequences",
   "data_affected",
   "measures_taken",
+  "what_people_can_do",
+  "person_responsible",
+  "prevention",
   "section_reported",
   "board_reported_on",
+  "board_intimated_on",
+  "cert_in_reported_on",
+  "cert_in_reference",
+  "cert_in_alerted_on",
+  "board_alerted_on",
   "column_break_reported",
-  "people_informed_on"
+  "people_informed_on",
+  "section_people",
+  "affected_records",
+  "notices_prepared",
+  "notices_sent",
+  "section_board",
+  "board_intimation",
+  "board_report"
  ],
  "fields": [
   {
@@ -40,6 +61,20 @@
    "label": "Report to the Board By",
    "read_only": 1,
    "description": "72 hours after the breach was discovered."
+  },
+  {
+   "fieldname": "is_cyber_incident",
+   "fieldtype": "Check",
+   "label": "A Cyber Incident",
+   "default": "1",
+   "description": "A cyber incident must also be reported to CERT-In (directions of 28 April 2022)."
+  },
+  {
+   "fieldname": "cert_in_due_by",
+   "fieldtype": "Datetime",
+   "label": "Report to CERT-In By",
+   "read_only": 1,
+   "depends_on": "is_cyber_incident"
   },
   {
    "fieldname": "column_break_status",
@@ -72,6 +107,29 @@
    "reqd": 1
   },
   {
+   "fieldname": "breach_location",
+   "fieldtype": "Data",
+   "label": "Where It Happened",
+   "description": "System, office or place, for the Board and the notices."
+  },
+  {
+   "fieldname": "breach_ended_on",
+   "fieldtype": "Datetime",
+   "label": "Ended On",
+   "description": "When the breach was stopped, if it has been."
+  },
+  {
+   "fieldname": "cause",
+   "fieldtype": "Small Text",
+   "label": "How and Why It Happened"
+  },
+  {
+   "fieldname": "likely_consequences",
+   "fieldtype": "Small Text",
+   "label": "Likely Consequences for People",
+   "description": "In plain words, as people will read it in their notice (Rule 7(1))."
+  },
+  {
    "fieldname": "data_affected",
    "fieldtype": "Small Text",
    "label": "Personal Data Affected"
@@ -82,6 +140,24 @@
    "label": "Measures Taken"
   },
   {
+   "fieldname": "what_people_can_do",
+   "fieldtype": "Small Text",
+   "label": "What People Can Do",
+   "description": "Steps people can take to protect themselves, for their notice (Rule 7(1))."
+  },
+  {
+   "fieldname": "person_responsible",
+   "fieldtype": "Small Text",
+   "label": "Findings on Who Caused It",
+   "description": "For the Board's detailed report."
+  },
+  {
+   "fieldname": "prevention",
+   "fieldtype": "Small Text",
+   "label": "Steps to Prevent a Repeat",
+   "description": "For the Board's detailed report."
+  },
+  {
    "fieldname": "section_reported",
    "fieldtype": "Section Break",
    "label": "Reported"
@@ -89,7 +165,40 @@
   {
    "fieldname": "board_reported_on",
    "fieldtype": "Datetime",
-   "label": "Board Told On"
+   "label": "Board Told On",
+   "description": "When the detailed report reached the Board (Rule 7(2)(b), within 72 hours)."
+  },
+  {
+   "fieldname": "board_intimated_on",
+   "fieldtype": "Datetime",
+   "label": "Board First Told On",
+   "description": "The first intimation, without delay (Rule 7(2)(a))."
+  },
+  {
+   "fieldname": "cert_in_reported_on",
+   "fieldtype": "Datetime",
+   "label": "CERT-In Told On",
+   "depends_on": "is_cyber_incident"
+  },
+  {
+   "fieldname": "cert_in_reference",
+   "fieldtype": "Data",
+   "label": "CERT-In Reference",
+   "depends_on": "is_cyber_incident"
+  },
+  {
+   "fieldname": "cert_in_alerted_on",
+   "fieldtype": "Datetime",
+   "label": "CERT-In Alert Sent",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "board_alerted_on",
+   "fieldtype": "Datetime",
+   "label": "Board Alert Sent",
+   "read_only": 1,
+   "hidden": 1
   },
   {
    "fieldname": "column_break_reported",
@@ -99,11 +208,53 @@
    "fieldname": "people_informed_on",
    "fieldtype": "Datetime",
    "label": "People Affected Told On"
+  },
+  {
+   "fieldname": "section_people",
+   "fieldtype": "Section Break",
+   "description": "Choose whose records were affected, click Prepare Notices, check the list, then Send Notices.",
+   "label": "Telling the People Affected"
+  },
+  {
+   "fieldname": "affected_records",
+   "fieldtype": "Table",
+   "label": "Records Affected",
+   "options": "Breach Affected Record"
+  },
+  {
+   "fieldname": "notices_prepared",
+   "fieldtype": "Int",
+   "label": "Notices Prepared",
+   "read_only": 1
+  },
+  {
+   "fieldname": "notices_sent",
+   "fieldtype": "Int",
+   "label": "Notices Sent",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_board",
+   "fieldtype": "Section Break",
+   "collapsible": 1,
+   "label": "Reports to the Board"
+  },
+  {
+   "fieldname": "board_intimation",
+   "fieldtype": "Text Editor",
+   "label": "First Intimation",
+   "description": "Click Write Board Intimation to draft it from this record."
+  },
+  {
+   "fieldname": "board_report",
+   "fieldtype": "Text Editor",
+   "label": "Detailed Report",
+   "description": "Click Write Board Report to draft it from this record."
   }
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-05 12:00:00.000000",
+ "modified": "2026-12-06 14:00:00.000000",
  "modified_by": "Administrator",
  "module": "KX Compliance",
  "name": "Personal Data Breach",

@@ -1,0 +1,159 @@
+{
+ "charts": [],
+ "content": "[{\"id\": \"hdr\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">DPDP Act compliance</span>\", \"col\": 12}}, {\"id\": \"hdr-guide\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\">Guides</span>\", \"col\": 12}}, {\"id\": \"sc-summary\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Summary Note\", \"col\": 3}}, {\"id\": \"sc-manual\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"User Manual\", \"col\": 3}}, {\"id\": \"sp-guide\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"sc-settings\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"DPDP Settings\", \"col\": 3}}, {\"id\": \"sc-requests\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Privacy Request\", \"col\": 3}}, {\"id\": \"sc-breaches\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Personal Data Breach\", \"col\": 3}}, {\"id\": \"sc-consents\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Privacy Consent\", \"col\": 3}}, {\"id\": \"sp0\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"card-setup\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}, {\"id\": \"card-people\", \"type\": \"card\", \"data\": {\"card_name\": \"Requests and Consent\", \"col\": 4}}, {\"id\": \"card-breach\", \"type\": \"card\", \"data\": {\"card_name\": \"Breaches\", \"col\": 4}}]",
+ "creation": "2026-12-05 12:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "lock",
+ "idx": 0,
+ "indicator_color": "orange",
+ "is_hidden": 0,
+ "label": "DPDP",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Setup",
+   "link_count": 1,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "DPDP Settings",
+   "link_count": 0,
+   "link_to": "DPDP Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Requests and Consent",
+   "link_count": 2,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Privacy Request",
+   "link_count": 0,
+   "link_to": "Privacy Request",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Privacy Consent",
+   "link_count": 0,
+   "link_to": "Privacy Consent",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Breaches",
+   "link_count": 1,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Personal Data Breach",
+   "link_count": 0,
+   "link_to": "Personal Data Breach",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-05 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Dpdpa",
+ "name": "DPDP",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Data Protection Officer"
+  },
+  {
+   "role": "Grievance Officer"
+  },
+  {
+   "role": "Data Steward"
+  },
+  {
+   "role": "DPDP Auditor"
+  },
+  {
+   "role": "Compliance Manager"
+  }
+ ],
+ "sequence_id": 38.0,
+ "shortcuts": [
+  {
+   "color": "Orange",
+   "doc_view": "",
+   "label": "DPDP Settings",
+   "link_to": "DPDP Settings",
+   "type": "DocType"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "label": "Privacy Request",
+   "link_to": "Privacy Request",
+   "stats_filter": "[[\"Privacy Request\",\"status\",\"in\",[\"Open\",\"In Progress\"]]]",
+   "type": "DocType"
+  },
+  {
+   "color": "Red",
+   "doc_view": "List",
+   "label": "Personal Data Breach",
+   "link_to": "Personal Data Breach",
+   "stats_filter": "[[\"Personal Data Breach\",\"status\",\"!=\",\"Reported\"]]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Privacy Consent",
+   "link_to": "Privacy Consent",
+   "type": "DocType"
+  },
+  {
+   "color": "Cyan",
+   "label": "Summary Note",
+   "type": "URL",
+   "url": "/app/dpdp-guide/summary"
+  },
+  {
+   "color": "Cyan",
+   "label": "User Manual",
+   "type": "URL",
+   "url": "/app/dpdp-guide/manual"
+  }
+ ],
+ "title": "DPDP"
+}

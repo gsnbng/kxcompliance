@@ -303,6 +303,10 @@ doc_events = {
 	"Notification Log": {
 		"before_insert": "kxcompliance.kx_compliance.app_links.point_notification_to_app",
 	},
+	# The grievance officer named in the app's notice is the one DPDP Settings has (dpdpa/contact.py).
+	"KX Compliance Settings": {
+		"on_update": "kxcompliance.dpdpa.contact.from_compliance_settings",
+	},
 	"File": {
 		"after_insert": "kxcompliance.kx_compliance.document_requests.take_emailed_file",
 	},

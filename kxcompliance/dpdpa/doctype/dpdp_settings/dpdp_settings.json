@@ -1,0 +1,295 @@
+{
+ "actions": [],
+ "creation": "2026-12-05 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "fiduciary_section",
+  "company",
+  "fiduciary_name",
+  "column_break_fiduciary",
+  "website",
+  "registered_address",
+  "contact_section",
+  "contact_role",
+  "contact_name",
+  "contact_email",
+  "contact_phone",
+  "column_break_contact",
+  "grievance_officer_name",
+  "grievance_officer_email",
+  "grievance_officer_user",
+  "timelines_section",
+  "response_days",
+  "first_reminder_days",
+  "escalate_after_days",
+  "column_break_timelines",
+  "board_report_hours",
+  "cert_in_hours",
+  "erasure_notice_hours",
+  "log_retention_days",
+  "privacy_page_section",
+  "privacy_page_enabled",
+  "column_break_privacy_page",
+  "code_valid_minutes",
+  "sdf_section",
+  "is_sdf",
+  "column_break_sdf",
+  "sdf_notified_on",
+  "sdf_notification_reference"
+ ],
+ "fields": [
+  {
+   "fieldname": "fiduciary_section",
+   "fieldtype": "Section Break",
+   "label": "Data Fiduciary"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "description": "The name people see in privacy notices and in replies to their requests. Defaults to the company.",
+   "fieldname": "fiduciary_name",
+   "fieldtype": "Data",
+   "label": "Name Shown to People"
+  },
+  {
+   "fieldname": "column_break_fiduciary",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "website",
+   "fieldtype": "Data",
+   "label": "Website",
+   "options": "URL"
+  },
+  {
+   "fieldname": "registered_address",
+   "fieldtype": "Small Text",
+   "label": "Registered Address"
+  },
+  {
+   "description": "Published on the privacy page and in every reply to a request (section 8(9), Rule 9).",
+   "fieldname": "contact_section",
+   "fieldtype": "Section Break",
+   "label": "Published Contact"
+  },
+  {
+   "default": "Person answering for the company",
+   "description": "A Significant Data Fiduciary must have a Data Protection Officer; any other company names a person who can answer questions about its use of personal data.",
+   "fieldname": "contact_role",
+   "fieldtype": "Select",
+   "label": "Contact Is",
+   "options": "Person answering for the company\nData Protection Officer"
+  },
+  {
+   "fieldname": "contact_name",
+   "fieldtype": "Data",
+   "label": "Contact Name"
+  },
+  {
+   "fieldname": "contact_email",
+   "fieldtype": "Data",
+   "label": "Contact Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "contact_phone",
+   "fieldtype": "Data",
+   "label": "Contact Phone",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "column_break_contact",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Named in the app's privacy notice; kept the same as in KX Compliance Settings.",
+   "fieldname": "grievance_officer_name",
+   "fieldtype": "Data",
+   "label": "Grievance Officer"
+  },
+  {
+   "fieldname": "grievance_officer_email",
+   "fieldtype": "Data",
+   "label": "Grievance Officer Email",
+   "options": "Email"
+  },
+  {
+   "description": "The user who is told of each new request in the app.",
+   "fieldname": "grievance_officer_user",
+   "fieldtype": "Link",
+   "label": "Grievance Officer's Login",
+   "options": "User"
+  },
+  {
+   "description": "Set by the Act and the DPDP Rules, 2025. Each can be made stricter, not looser.",
+   "fieldname": "timelines_section",
+   "fieldtype": "Section Break",
+   "label": "Timelines"
+  },
+  {
+   "default": "90",
+   "description": "At most 90 days (Rule 14).",
+   "fieldname": "response_days",
+   "fieldtype": "Int",
+   "label": "Answer Requests Within (Days)",
+   "non_negative": 1
+  },
+  {
+   "default": "60",
+   "description": "Days after a request arrives that the grievance officer is reminded of it. 0 for no reminder.",
+   "fieldname": "first_reminder_days",
+   "fieldtype": "Int",
+   "label": "Remind After (Days)",
+   "non_negative": 1
+  },
+  {
+   "default": "80",
+   "description": "Days after a request arrives that it is escalated to the Data Protection Officer. 0 for no escalation.",
+   "fieldname": "escalate_after_days",
+   "fieldtype": "Int",
+   "label": "Escalate After (Days)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "column_break_timelines",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "72",
+   "description": "Detailed breach report to the Data Protection Board; at most 72 hours after discovery (Rule 7).",
+   "fieldname": "board_report_hours",
+   "fieldtype": "Int",
+   "label": "Board Report Within (Hours)",
+   "non_negative": 1
+  },
+  {
+   "default": "6",
+   "description": "Cyber incident report to CERT-In; at most 6 hours (CERT-In directions, 28 April 2022).",
+   "fieldname": "cert_in_hours",
+   "fieldtype": "Int",
+   "label": "CERT-In Report Within (Hours)",
+   "non_negative": 1
+  },
+  {
+   "default": "48",
+   "description": "Notice to a person before their data is erased for inactivity; at least 48 hours (Rule 8).",
+   "fieldname": "erasure_notice_hours",
+   "fieldtype": "Int",
+   "label": "Notice Before Erasure (Hours)",
+   "non_negative": 1
+  },
+  {
+   "default": "365",
+   "description": "Access, activity and request logs; at least 365 days (Rules 6 and 8).",
+   "fieldname": "log_retention_days",
+   "fieldtype": "Int",
+   "label": "Keep Logs For (Days)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "privacy_page_section",
+   "fieldtype": "Section Break",
+   "label": "Privacy Page"
+  },
+  {
+   "default": "1",
+   "description": "At /privacy: the privacy notice, the published contact, and a form for requests about personal data. The person proves their email address with a code sent to it.",
+   "fieldname": "privacy_page_enabled",
+   "fieldtype": "Check",
+   "label": "Publish the Privacy Page"
+  },
+  {
+   "fieldname": "column_break_privacy_page",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "10",
+   "description": "Between 1 and 60 minutes.",
+   "fieldname": "code_valid_minutes",
+   "fieldtype": "Int",
+   "label": "Emailed Code Valid For (Minutes)",
+   "non_negative": 1
+  },
+  {
+   "collapsible": 1,
+   "description": "Only for a company the Central Government has notified under section 10.",
+   "fieldname": "sdf_section",
+   "fieldtype": "Section Break",
+   "label": "Significant Data Fiduciary"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_sdf",
+   "fieldtype": "Check",
+   "label": "Notified as a Significant Data Fiduciary"
+  },
+  {
+   "fieldname": "column_break_sdf",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "is_sdf",
+   "fieldname": "sdf_notified_on",
+   "fieldtype": "Date",
+   "label": "Notified On",
+   "mandatory_depends_on": "is_sdf"
+  },
+  {
+   "depends_on": "is_sdf",
+   "fieldname": "sdf_notification_reference",
+   "fieldtype": "Data",
+   "label": "Notification Reference"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-05 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Dpdpa",
+ "name": "DPDP Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "Data Protection Officer",
+   "write": 1
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "role": "Compliance Manager"
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "role": "Grievance Officer"
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "role": "DPDP Auditor"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

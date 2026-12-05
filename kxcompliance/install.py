@@ -42,7 +42,11 @@ SETTINGS_DEFAULTS = {
 
 
 def after_install():
+	# Imported here: the Dpdpa module's setup uses this module's create_role.
+	from kxcompliance.dpdpa.setup import set_up as set_up_dpdpa
+
 	setup()
+	set_up_dpdpa()
 	sync_standard_templates()
 	compat.keep_masked_fields_to_their_roles()
 	compat.add_the_app_to_the_user_menu()

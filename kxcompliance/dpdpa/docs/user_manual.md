@@ -1,0 +1,161 @@
+# Dpdpa Module — User Manual
+
+How to set up and use the DPDP features of the KlyONIX Compliance app, as they stand after Phase 1 (5 December 2026).
+
+## Who this manual is for
+
+Each person sees only what their role allows. A System Manager gives the roles.
+
+| Role | Who holds it | What they do |
+| --- | --- | --- |
+| Data Protection Officer | The person accountable for the DPDP programme | Keeps DPDP Settings; records and reports breaches; sees all requests and consents |
+| Grievance Officer | The person who answers people's requests | Answers privacy requests within the deadline |
+| Data Steward | One person per department | Will confirm what personal data their team holds (from Phase 2) |
+| DPDP Auditor | Internal audit, Company Secretary | Reads settings, requests, breaches and consents; changes nothing |
+| Compliance Manager | The app's existing managers | Edits the privacy notice; answers requests and records breaches in the app; reads DPDP Settings |
+| Every user | Staff and client logins of the app | Reads and accepts the notice, asks about their data, withdraws consent |
+
+## Getting access
+
+A System Manager gives each person their DPDP role in Desk; the person then finds everything in the **DPDP** workspace.
+
+1. In Desk, open **User** and select the person.
+2. In **Roles**, tick Data Protection Officer, Grievance Officer, Data Steward or DPDP Auditor, and save.
+3. The person signs out and in again, then clicks **DPDP** in the Desk sidebar.
+
+The workspace has shortcuts to DPDP Settings, Privacy Request (showing open ones), Personal Data Breach (showing unreported ones), Privacy Consent, and this guide.
+
+## Setting up DPDP Settings
+
+The Data Protection Officer fills DPDP Settings once, before the privacy page goes live; the timelines arrive already set to the legal limits. Open it from the DPDP workspace.
+
+| Section | Field | What to enter |
+| --- | --- | --- |
+| Data Fiduciary | Company | The company that decides how personal data is used |
+| Data Fiduciary | Name Shown to People | The name in notices and replies; left empty, the company name is used |
+| Data Fiduciary | Website, Registered Address | As published |
+| Published Contact | Contact Is | "Person answering for the company", or "Data Protection Officer" if one is appointed |
+| Published Contact | Contact Name, Email, Phone | Shown on the privacy page and in every reply (section 8(9), Rule 9) |
+| Published Contact | Grievance Officer, Grievance Officer Email | Named in the app's privacy notice; changing them here changes them in the app's Settings → Privacy too, and the other way round |
+| Published Contact | Grievance Officer's Login | The user told of each new request (used from Phase 4) |
+| Timelines | Answer Requests Within (Days) | 90 or fewer (Rule 14) |
+| Timelines | Remind After, Escalate After (Days) | Defaults 60 and 80; each must be before the answer is due, the reminder first; 0 turns one off |
+| Timelines | Board Report Within (Hours) | 72 or fewer (Rule 7) |
+| Timelines | CERT-In Report Within (Hours) | 6 or fewer (CERT-In directions, 28 April 2022) |
+| Timelines | Notice Before Erasure (Hours) | 48 or more (Rule 8) |
+| Timelines | Keep Logs For (Days) | 365 or more (Rules 6 and 8) |
+| Privacy Page | Publish the Privacy Page | On by default; the public page arrives in Phase 4 |
+| Privacy Page | Emailed Code Valid For (Minutes) | 1 to 60; default 10 |
+| Significant Data Fiduciary | Notified as a Significant Data Fiduciary | Tick only if the government has notified the company; then give the date and reference |
+
+A timeline can be made stricter but never looser than the law: saving 91 days, for example, is refused with the rule that sets the limit. Every change to DPDP Settings is kept in its history.
+
+## The privacy notice and consent
+
+Everyone using the `/compliance` app reads and accepts a privacy notice before they start, and again whenever it changes.
+
+**Writing the notice (Compliance Manager)**
+
+1. In the app, open **Settings → Privacy**.
+2. Enter the grievance officer and grievance email. They also appear in DPDP Settings.
+3. Edit the privacy notice. Until you write your own, the app shows a standard notice with your company, grievance officer and the 90-day answer time filled in.
+4. Save. A changed notice becomes a new version, and everyone is asked to accept it on their next visit.
+
+A client's login of a CA/CS firm always reads the app's standard notice for clients, not the firm's own.
+
+**Accepting (every user)**
+
+The notice opens the first time you use the app. Read it and click **I have read this and agree**. If the notice changes while you are reading it, you are asked to read the new one.
+
+**Withdrawing (every user)**
+
+1. Open **Account → Your privacy**.
+2. Click **Withdraw consent**.
+
+Every consent of yours ends at once. As the notice says, you can then no longer use the app; it asks you to accept the notice again before you continue. Withdrawal does not undo what was done with your data before it.
+
+Phase 3 adds notices for each purpose and language, and consent records for people who have no app login, such as customers and job applicants.
+
+## Requests from people
+
+People can ask to see, correct or erase their data, or raise a grievance; each request is answered within 90 days.
+
+**Asking (every user)**
+
+1. Open **Account → Your privacy → Ask about my data**.
+2. Choose what you want: See my data, Correct my data, Erase my data, or Grievance.
+3. Describe it in Details (up to 2,000 characters) and click **Send**.
+
+The request appears under Your privacy with its status and the date the answer is due.
+
+**Answering (Grievance Officer, Data Protection Officer, Compliance Manager)**
+
+Compliance Managers are alerted to each new request. Open it in the app under **Settings → Privacy requests**, or in Desk under **DPDP → Privacy Request**.
+
+1. Set the status to **In Progress** while you work on it.
+2. Do what is asked: show the data, correct the record, or erase what the law does not require you to keep.
+3. Write the **Response**: what you did, or why you could not.
+4. Set the status to **Done**, or **Declined** with the reason.
+
+A request cannot be closed without a response. When it is closed, the person is told in the app and by email, with your response. The due date is 90 days after the request arrives.
+
+Erasure has limits: records a law requires you to keep, such as tax, payroll or company law records, stay. Say which, and for how long, in the response. A person must bring a grievance to you before they can complain to the Data Protection Board (section 13(3)), so answer every grievance fully.
+
+## Personal data breaches
+
+Record a breach the moment it is found: the Board's 72-hour clock starts at discovery.
+
+**Recording it (Data Protection Officer, Compliance Manager)**
+
+1. In the app, open **Settings → Breaches → New**; or in Desk, **DPDP → Personal Data Breach → New**.
+2. Enter a title, when it was discovered, how many people are affected, what happened, what data was affected and what has been done.
+3. Save. The record shows when the Board's report is due: 72 hours after discovery.
+
+The status moves on as you record each step: **Board not told** until Board Reported On is filled, then **People not told** until People Informed On is filled, then **Reported**.
+
+**What to do, and when**
+
+| When | What | To whom |
+| --- | --- | --- |
+| Within 6 hours | Report a cyber incident | CERT-In, under its directions of 28 April 2022 |
+| Without delay | First intimation: what happened, when, and the likely impact | Data Protection Board |
+| Without delay | Notice in plain language | Each affected person |
+| Within 72 hours | Detailed report: facts, causes, measures taken, findings on who was responsible, steps to prevent a repeat, and the notices sent | Data Protection Board |
+
+The notice to each person says what happened (its nature, extent, time and place), its likely consequences for them, what the company has done to reduce harm, what they can do to protect themselves, and whom to contact. Every breach is reported; there is no minimum size.
+
+## Records kept as evidence
+
+The company must be able to prove notice and consent (section 6(10)); these records do that.
+
+- **Privacy Consent**: who accepted which version of the notice, when, and when they withdrew. Nobody can edit it; the DPO, grievance officer, auditors and managers can read it.
+- **Privacy Request** and **Personal Data Breach**: every change is kept in the record's history in Desk.
+- **DPDP Settings**: every change is kept in its history.
+- **Reminder emails**: addresses are erased after the period set in the app's Settings → Privacy, at least 365 days.
+
+**One step for the System Manager now.** Frappe keeps sign-in records (Activity Log) for only 90 days by default, below the one year the Rules require. In Desk, open **Log Settings** and set Activity Log and Route History to at least 365 days. Access Log is not cleared unless someone adds it there; if it is added, give it at least 365 days too. Phase 6 checks this every day.
+
+## Messages you may see
+
+| Message | What it means | What to do |
+| --- | --- | --- |
+| "Answer Requests Within (Days) can be at most 90, as Rule 14 of the DPDP Rules requires." | A timeline was set looser than the law allows | Enter a value within the limit shown |
+| "Notice Before Erasure (Hours) must be at least 48, as Rule 8 of the DPDP Rules requires." | As above, for a minimum | Enter at least the value shown |
+| "Remind After (Days) (60) must be fewer than the 30 days a request has to be answered in." | A reminder falls after the due date | Lower the reminder, or set it to 0 |
+| "The reminder (80 days) must come before the escalation (60 days)." | The two reminders are in the wrong order | Make the reminder earlier than the escalation |
+| "Write the response to … before marking request … Done." | A request was closed without an answer | Write the response, then close it |
+| "Discovered On cannot be in the future." | The discovery time is later than now | Enter when the breach was actually found |
+| "Board Reported On … cannot be before the breach was discovered." | A reporting date is earlier than discovery | Correct the date |
+| "The privacy notice has changed since you opened it." | A new version was saved while you read | Read the new notice, then accept |
+| "Say what you are asking for." | A request was sent without details | Describe the request |
+
+## Coming in later phases
+
+- **Phase 2**: a map of every field holding personal data, the purposes and lawful grounds, retention periods, and a register of vendors who process data.
+- **Phase 3**: notices per purpose and language, a consent ledger for everyone, and re-notice for data held from before the Act.
+- **Phase 4**: the public `/privacy` page with an emailed code, one record per person, generated access answers, and reminders at 60 and 80 days.
+- **Phase 5**: automatic erasure with 48 hours' notice, and an erasure log.
+- **Phase 6**: a daily safeguards check, field masking and access reviews.
+- **Phase 7**: a full breach workflow with clocks, notices and the Board report.
+- **Phase 8**: parental consent for employees' children.
+- **Phases 9 and 10**: dashboards, registers, Consent Manager link, training and go-live before 13 May 2027.

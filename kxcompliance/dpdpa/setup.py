@@ -34,13 +34,14 @@ SETTINGS_DEFAULTS = {
 
 def set_up():
 	# Imported here: both import this module's role names.
-	from kxcompliance.dpdpa import catalogue, data_map
+	from kxcompliance.dpdpa import catalogue, data_map, erasure
 
 	for role in ROLES:
 		create_role(role, desk_access=1)
 	set_settings_defaults()
 	catalogue.seed()
 	data_map.scan()
+	erasure.seed_rules()
 
 
 def set_settings_defaults():

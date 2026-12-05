@@ -1,0 +1,192 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-12-06 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "status",
+  "source",
+  "retention_rule",
+  "privacy_request",
+  "column_break_batch",
+  "notices_sent_on",
+  "erase_after",
+  "erased_on",
+  "erased_by",
+  "counts_section",
+  "records",
+  "notified",
+  "column_break_counts",
+  "kept",
+  "erased",
+  "failed"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "ERB-.YYYY.-",
+   "default": "ERB-.YYYY.-",
+   "hidden": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Proposed\nNotices Sent\nErased\nCancelled",
+   "default": "Proposed",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "source",
+   "fieldtype": "Select",
+   "label": "Why",
+   "options": "Retention ended\nPerson asked",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "retention_rule",
+   "fieldtype": "Link",
+   "label": "Retention Rule",
+   "options": "Retention Rule",
+   "read_only": 1
+  },
+  {
+   "fieldname": "privacy_request",
+   "fieldtype": "Link",
+   "label": "Privacy Request",
+   "options": "Privacy Request",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_batch",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "notices_sent_on",
+   "fieldtype": "Datetime",
+   "label": "Notices Sent On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "erase_after",
+   "fieldtype": "Datetime",
+   "label": "Erase After",
+   "read_only": 1,
+   "description": "The notice period (DPDP Settings, at least 48 hours, Rule 8) ends then."
+  },
+  {
+   "fieldname": "erased_on",
+   "fieldtype": "Datetime",
+   "label": "Erased On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "erased_by",
+   "fieldtype": "Link",
+   "label": "Erased By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "counts_section",
+   "fieldtype": "Section Break",
+   "label": "Records"
+  },
+  {
+   "fieldname": "records",
+   "fieldtype": "Int",
+   "label": "Records",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "notified",
+   "fieldtype": "Int",
+   "label": "Notified",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_counts",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "kept",
+   "fieldtype": "Int",
+   "label": "Kept",
+   "read_only": 1,
+   "description": "The person came back, or the batch was cancelled."
+  },
+  {
+   "fieldname": "erased",
+   "fieldtype": "Int",
+   "label": "Erased",
+   "read_only": 1
+  },
+  {
+   "fieldname": "failed",
+   "fieldtype": "Int",
+   "label": "Failed",
+   "read_only": 1
+  }
+ ],
+ "in_create": 1,
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-06 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Dpdpa",
+ "name": "Erasure Batch",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "create": 1,
+   "write": 1,
+   "share": 1,
+   "role": "System Manager"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "create": 1,
+   "write": 1,
+   "share": 1,
+   "role": "Data Protection Officer"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "DPDP Auditor"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Grievance Officer"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

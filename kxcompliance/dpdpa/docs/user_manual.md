@@ -1,6 +1,6 @@
 # Dpdpa Module — User Manual
 
-How to set up and use the DPDP features of the KlyONIX Compliance app, as they stand after Phase 4 (5 December 2026).
+How to set up and use the DPDP features of the KlyONIX Compliance app, as they stand after Phase 5 (6 December 2026).
 
 ## Who this manual is for
 
@@ -23,7 +23,7 @@ A System Manager gives each person their DPDP role in Desk; the person then find
 2. In **Roles**, tick Data Protection Officer, Grievance Officer, Data Steward or DPDP Auditor, and save.
 3. The person signs out and in again, then clicks **DPDP** in the Desk sidebar.
 
-The workspace has shortcuts to DPDP Settings, Privacy Request (showing open ones), Personal Data Breach (showing unreported ones), Privacy Consent, this guide, and under **Know the data**: Personal Data Map (showing fields awaiting review), Processing Purpose (showing drafts), Data Processor and Personal Data Inventory; and under **Notice and consent**: Privacy Notice (showing drafts), Consent Record (showing consents in force) and Notice Campaign; and under **People's rights**: Data Principal and the public privacy page.
+The workspace has shortcuts to DPDP Settings, Privacy Request (showing open ones), Personal Data Breach (showing unreported ones), Privacy Consent, this guide, and under **Know the data**: Personal Data Map (showing fields awaiting review), Processing Purpose (showing drafts), Data Processor and Personal Data Inventory; and under **Notice and consent**: Privacy Notice (showing drafts), Consent Record (showing consents in force) and Notice Campaign; and under **People's rights**: Data Principal and the public privacy page; and under **Retention and erasure**: Retention Rule (showing those switched on), Erasure Batch (showing those waiting) and Erasure Log.
 
 ## Setting up DPDP Settings
 
@@ -204,7 +204,7 @@ Every request is linked to the person (**Data Principal**): one record listing e
 
 - **See my data**: click **Write Access Summary**. It lists the personal data the data map has confirmed in each of their records, why it is held, for how long, and with whom it is shared. Sensitive values (identity numbers, bank details, health) show only their last four characters. Check it, then close the request: the summary is sent with your response.
 - **Correct my data**: under **Corrections**, add a row for each change (record, field name, correct value); the current value is filled in. A Data Steward or the Data Protection Officer clicks **Apply Corrections**: each record is changed and notes the request; a change the record refuses shows why under Could Not Apply.
-- **Erase my data**: erase what no law requires you to keep. Phase 5 automates this.
+- **Erase my data**: a Data Protection Officer clicks **Prepare Erasure**. It makes an Erasure Batch of every field the data map lets you erase from each of the person's records (fields marked Keep (required by law) stay). Check it, then click **Erase** there; no notice period applies, as they asked. Say in your response what was kept and why.
 - **Nominate someone**: check the nominee's details and close the request as **Done**: the nominee is recorded on the person, marked verified when the request came from their login or verified email.
 
 Then:
@@ -217,6 +217,39 @@ Then:
 A request cannot be closed without a response. When it is closed, the person is told by email, with your response and any access summary (and in the app, if they asked there). If a request is still open on day 60, the grievance officer and Compliance Managers are reminded; on day 80 it is escalated to the Data Protection Officer (the System Managers until one is appointed). The days are set in DPDP Settings.
 
 Erasure has limits: records a law requires you to keep, such as tax, payroll or company law records, stay. Say which, and for how long, in the response. A person must bring a grievance to you before they can complain to the Data Protection Board (section 13(3)), so answer every grievance fully.
+
+## Retention and erasure
+
+Personal data must be erased once it is no longer needed for its purpose, unless a law requires it to be kept (section 8(7)). Erasing is always the Data Protection Officer's decision; nothing is erased by itself.
+
+**What decides what is erased**
+
+- **Retention Rule**: one per record type (Lead, Job Applicant, Employee, Employee Checkin to start with, all switched off). It says which date the retention period counts from (for example the last change, or the relieving date), and can limit the rule to some records (for example Employee status = Left).
+- **The data map**: only confirmed fields are erased, each as its **On Erasure** says: **Blank** empties it; **Anonymise** replaces it with a placeholder (e.g. "Erased 3f2a…", or an @erased.invalid email); **Keep (required by law)** is never touched.
+- **The purpose**: a field is erased by the retention run only when its purpose is **Approved** and has a **Keep For** period, and that period has passed since the rule's date.
+
+**Switching a rule on (Data Protection Officer)**
+
+1. Approve the purposes concerned and set their retention periods.
+2. Check the **On Erasure** of each confirmed field of that record type.
+3. Open **DPDP → Retention Rule**, select the record type, check **Counted From Field** and **Only When**, and tick **Enabled**.
+
+Each morning the run looks for records whose fields have outlived their period, and proposes up to **At Most per Run** of them in an **Erasure Batch**. You are notified.
+
+**Erasing a batch (Data Protection Officer)**
+
+1. Open the batch and click **Records** to check them: each lists the fields to be erased, never their values. Click **Cancel Batch** to keep them all.
+2. Click **Send Notices**. Each person with an email is told their data will be erased after the notice period in DPDP Settings (at least 48 hours, Rule 8) unless they write to you. **Erase After** shows when the period ends.
+3. After that time, click **Erase**. For each record:
+   - if it changed after its notice (the person came back), it is **Kept**;
+   - otherwise its fields are blanked or anonymised, its change history is deleted, and files in erased attachment fields are deleted.
+4. If processors serve the purposes concerned, you get a task to ask each to erase its copies and keep their confirmation (section 8(7)(b)).
+
+A field that is the record's own name (for example a customer named after the person) cannot be erased this way and is noted under Outcome: rename the record by hand. Mandatory dates and options are noted too.
+
+**The erasure log**
+
+**DPDP → Erasure Log** lists every record in every batch with its status (Erased, Kept, Failed, Cancelled), when, and its outcome. It holds no personal values, and is never deleted: it is the evidence the Rules ask for.
 
 ## Personal data breaches
 
@@ -273,10 +306,12 @@ The company must be able to prove notice and consent (section 6(10)); these reco
 | "That code is not right." / "The code has expired. Ask for a new one." | On the privacy page, a wrong or old code | Ask for a new code |
 | "Your session has ended. Verify your email again." | More than half an hour since verifying | Verify again |
 | "Only a Data Steward or the Data Protection Officer applies corrections." | Apply Corrections by another role | Ask a steward or the DPO |
+| "Send the notices first: people must be told before their data is erased (Rule 8)." | Erase was clicked before Send Notices | Send the notices |
+| "The notice period ends at …. Erase the batch after that." | Erase was clicked too early | Wait until Erase After |
+| "Nothing in … will be erased yet …" | A rule was switched on with no erasable field | Approve the purpose, set its period, and check the fields' erasure actions |
 
 ## Coming in later phases
 
-- **Phase 5**: automatic erasure with 48 hours' notice, and an erasure log.
 - **Phase 6**: a daily safeguards check, field masking and access reviews.
 - **Phase 7**: a full breach workflow with clocks, notices and the Board report.
 - **Phase 8**: parental consent for employees' children.

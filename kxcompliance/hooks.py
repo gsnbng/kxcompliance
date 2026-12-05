@@ -166,6 +166,7 @@ scheduler_events = {
 		"kxcompliance.jobs.privacy_daily",
 		"kxcompliance.jobs.billing_overdue_reminders",
 		"kxcompliance.dpdpa.requests.run_daily",
+		"kxcompliance.dpdpa.erasure.run_daily",
 	],
 	# 	"hourly": [
 	# 		"kxcompliance.tasks.hourly"

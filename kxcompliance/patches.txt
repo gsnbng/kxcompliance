@@ -28,3 +28,4 @@ kxcompliance.patches.v1_0.move_firm_penalty_figures
 
 kxcompliance.patches.v1_0.set_up_dpdpa
 kxcompliance.patches.v1_0.map_personal_data
+kxcompliance.patches.v1_0.seed_retention_rules

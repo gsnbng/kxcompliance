@@ -38,6 +38,17 @@ frappe.ui.form.on("Privacy Request", {
 				)
 			);
 		}
+		if (
+			frm.doc.request_type === "Erase my data" &&
+			frm.doc.data_principal &&
+			frappe.user.has_role(["System Manager", "Data Protection Officer"])
+		) {
+			frm.add_custom_button(__("Prepare Erasure"), () =>
+				frappe
+					.call("kxcompliance.dpdpa.erasure.prepare_for_request", { name: frm.doc.name })
+					.then((r) => frappe.set_route("Form", "Erasure Batch", r.message))
+			);
+		}
 		if (frm.doc.data_principal) {
 			frm.add_custom_button(__("Person"), () =>
 				frappe.set_route("Form", "Data Principal", frm.doc.data_principal)

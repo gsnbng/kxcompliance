@@ -200,6 +200,7 @@ DOCTYPE_PURPOSES = {
 	"Interview Feedback": (RECRUITMENT, APPLICANT),
 	"Appointment Letter": (RECRUITMENT, APPLICANT),
 	"Employee Referral": (RECRUITMENT, APPLICANT),
+	"Family Member": (FAMILY_BENEFITS, FAMILY_MEMBER),
 	"Customer": (SALES, CUSTOMER),
 	"Supplier": (PURCHASE, SUPPLIER_CONTACT),
 	"Lead": (MARKETING, LEAD),

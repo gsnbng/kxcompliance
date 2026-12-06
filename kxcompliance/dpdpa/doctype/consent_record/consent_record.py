@@ -6,7 +6,7 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import get_datetime, now_datetime
 
-from kxcompliance.dpdpa import consent, notice
+from kxcompliance.dpdpa import consent, family, notice
 
 NEEDS_EVIDENCE = ("Signed paper form", "Email confirmation")
 
@@ -24,6 +24,7 @@ class ConsentRecord(Document):
 		self.status = "Draft"
 		self.check_notice()
 		self.check_how_given()
+		family.check_consent(self)
 		if not self.ip_address and self.method == "Online form" and getattr(frappe.local, "request_ip", None):
 			self.ip_address = frappe.local.request_ip
 
@@ -73,9 +74,11 @@ class ConsentRecord(Document):
 		self.db_set("status", "Given")
 		if self.send_confirmation and self.email:
 			consent.send_confirmation(self)
+		family.on_consent_change(self)
 
 	def on_cancel(self):
 		consent.record_withdrawal(self)
+		family.on_consent_change(self)
 
 	@frappe.whitelist()
 	def withdraw(self, method: str = "Written request", reason: str | None = None):

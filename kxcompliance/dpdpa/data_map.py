@@ -17,6 +17,8 @@ from kxcompliance.dpdpa import catalogue
 from kxcompliance.dpdpa.setup import DATA_PROTECTION_OFFICER
 
 PERSONAL_DATA_FIELD = "Personal Data Field"
+# The Dpdpa module's own record types are left out of the scan, except these, which hold people's data.
+PEOPLE_IN_DPDPA = ("Family Member",)
 SCANNERS = ("System Manager", DATA_PROTECTION_OFFICER)
 
 # Field types that store a value a person could be identified by.
@@ -45,7 +47,7 @@ NAME_RULES = (
 	(
 		catalogue.FAMILY,
 		r"(^|_)(family|family_background|dependents?|spouse|children|child_name|child_age|kids?|father|mother"
-		r"|guardian|relation|person_to_be_contacted)(_|$)",
+		r"|guardian|relation|relationship|person_to_be_contacted)(_|$)",
 	),
 	(
 		catalogue.GOVERNMENT_ID,
@@ -105,12 +107,13 @@ def classify(doctype: str, df) -> tuple[str | None, str | None]:
 
 def doctypes_to_scan() -> list[str]:
 	"""Every DocType that stores records: Single settings and virtual DocTypes are left out, and so
-	is the Dpdpa module, which holds the map itself."""
+	is the Dpdpa module, which holds the map itself, but for its records about people."""
 	DocType = frappe.qb.DocType("DocType")
 	return (
 		frappe.qb.from_(DocType)
 		.select(DocType.name)
-		.where((DocType.issingle == 0) & (DocType.is_virtual == 0) & (DocType.module != "Dpdpa"))
+		.where((DocType.issingle == 0) & (DocType.is_virtual == 0))
+		.where((DocType.module != "Dpdpa") | DocType.name.isin(PEOPLE_IN_DPDPA))
 		.orderby(DocType.name)
 		.run(pluck=True)
 	)

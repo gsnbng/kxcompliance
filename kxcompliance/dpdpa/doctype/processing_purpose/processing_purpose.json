@@ -8,6 +8,7 @@
   "purpose_name",
   "status",
   "lawful_ground",
+  "is_tracking",
   "column_break_purpose",
   "data_steward",
   "approved_by",
@@ -48,6 +49,12 @@
    "reqd": 1,
    "in_list_view": 1,
    "in_standard_filter": 1
+  },
+  {
+   "fieldname": "is_tracking",
+   "fieldtype": "Check",
+   "label": "Tracking, Monitoring or Targeted Advertising",
+   "description": "Such processing is never allowed for children (section 9(3)); it cannot cover anyone who may be a child."
   },
   {
    "fieldname": "column_break_purpose",
@@ -130,7 +137,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-05 16:00:00.000000",
+ "modified": "2026-12-06 16:00:00.000000",
  "modified_by": "Administrator",
  "module": "Dpdpa",
  "name": "Processing Purpose",

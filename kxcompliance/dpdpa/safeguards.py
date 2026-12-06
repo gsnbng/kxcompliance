@@ -234,6 +234,22 @@ def check_developer_tools():
 	return found or [result(_("Developer tools"), PASS, _("Developer mode and server scripts are off."), basis=OVERSIGHT)]
 
 
+def check_children():
+	name = _("Children's data has a parent's consent")
+	if not frappe.db.table_exists("Family Member"):
+		return result(name, PASS, _("No family members recorded."), basis=_("Section 9"))
+	waiting = frappe.db.count("Family Member", {"is_minor": 1, "consent_status": ("!=", "Given")})
+	if waiting:
+		return result(
+			name,
+			FAIL,
+			_("{0} children under 18 have no parent's consent in force.").format(waiting),
+			_("Open Family Member, filter Under 18, and record each parent's consent (Record Consent)."),
+			_("Section 9, Rule 10"),
+		)
+	return result(name, PASS, _("Every child recorded has a parent's consent in force."), basis=_("Section 9, Rule 10"))
+
+
 def check_view_logging():
 	name = _("Views of sensitive records logged")
 	untracked = [d for d in sensitive_doctypes() if not frappe.get_meta(d).track_views]
@@ -262,6 +278,7 @@ def checks() -> list[dict]:
 		check_dormant(),
 		*check_developer_tools(),
 		check_view_logging(),
+		check_children(),
 	]
 
 

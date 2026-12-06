@@ -37,10 +37,17 @@ class ProcessingPurpose(Document):
 			self.approved_by = self.approved_on = None
 
 	def warn_about_children(self):
-		if self.lawful_ground == PARENTAL_CONSENT:
-			return
 		types = [row.data_principal_type for row in self.data_principals]
 		children = [t for t in types if frappe.db.get_value("Data Principal Type", t, "may_include_children")]
+		if children and self.is_tracking:
+			frappe.throw(
+				_(
+					"{0} may include children, and tracking, behavioural monitoring and targeted advertising "
+					"directed at children are not allowed (section 9(3))."
+				).format(", ".join(children))
+			)
+		if self.lawful_ground == PARENTAL_CONSENT:
+			return
 		if children:
 			frappe.msgprint(
 				_(

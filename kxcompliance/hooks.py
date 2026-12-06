@@ -168,6 +168,7 @@ scheduler_events = {
 		"kxcompliance.dpdpa.requests.run_daily",
 		"kxcompliance.dpdpa.erasure.run_daily",
 		"kxcompliance.dpdpa.safeguards.run_daily",
+		"kxcompliance.dpdpa.family.run_daily",
 	],
 	"hourly": [
 		"kxcompliance.dpdpa.breach.run_hourly",

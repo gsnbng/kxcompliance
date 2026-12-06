@@ -24,6 +24,8 @@
   "evidence",
   "given_by",
   "guardian_name",
+  "guardian_verification",
+  "guardian_verification_ref",
   "ip_address",
   "send_confirmation",
   "withdrawal_section",
@@ -168,6 +170,21 @@
    "mandatory_depends_on": "eval:doc.given_by=='Parent or guardian'"
   },
   {
+   "fieldname": "guardian_verification",
+   "fieldtype": "Select",
+   "label": "Parent's Identity Checked By",
+   "options": "\nIdentity already held (employee record)\nDigiLocker or other virtual token\nIdentity document checked",
+   "depends_on": "eval:doc.given_by=='Parent or guardian'",
+   "mandatory_depends_on": "eval:doc.given_by=='Parent or guardian'",
+   "description": "Rule 10: that the parent is an identifiable adult, from details already held or from a token or document."
+  },
+  {
+   "fieldname": "guardian_verification_ref",
+   "fieldtype": "Data",
+   "label": "Token or Document Reference",
+   "depends_on": "eval:doc.given_by=='Parent or guardian' && doc.guardian_verification && doc.guardian_verification.indexOf('already held')<0"
+  },
+  {
    "fieldname": "ip_address",
    "fieldtype": "Data",
    "label": "IP Address",
@@ -235,7 +252,7 @@
  "index_web_pages_for_search": 0,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-12-05 18:00:00.000000",
+ "modified": "2026-12-06 16:00:00.000000",
  "modified_by": "Administrator",
  "module": "Dpdpa",
  "name": "Consent Record",

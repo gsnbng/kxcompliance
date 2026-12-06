@@ -43,6 +43,9 @@ def set_up():
 	data_map.scan()
 	erasure.seed_rules()
 	let_officers_read_view_log()
+	from kxcompliance.dpdpa import family
+
+	family.mark_tracking_purposes()
 
 
 def let_officers_read_view_log():

@@ -1,6 +1,6 @@
 # Dpdpa Module — User Manual
 
-How to set up and use the DPDP features of the KlyONIX Compliance app, as they stand after Phase 7 (6 December 2026).
+How to set up and use the DPDP features of the KlyONIX Compliance app, as they stand after Phase 8 (6 December 2026).
 
 ## Who this manual is for
 
@@ -23,7 +23,7 @@ A System Manager gives each person their DPDP role in Desk; the person then find
 2. In **Roles**, tick Data Protection Officer, Grievance Officer, Data Steward or DPDP Auditor, and save.
 3. The person signs out and in again, then clicks **DPDP** in the Desk sidebar.
 
-The workspace has shortcuts to DPDP Settings, Privacy Request (showing open ones), Personal Data Breach (showing unreported ones), Privacy Consent, this guide, and under **Know the data**: Personal Data Map (showing fields awaiting review), Processing Purpose (showing drafts), Data Processor and Personal Data Inventory; and under **Notice and consent**: Privacy Notice (showing drafts), Consent Record (showing consents in force) and Notice Campaign; and under **People's rights**: Data Principal and the public privacy page; and under **Retention and erasure**: Retention Rule (showing those switched on), Erasure Batch (showing those waiting) and Erasure Log; and under **Security safeguards**: Safeguard Check, Field Protection, Access Review and Record Views.
+The workspace has shortcuts to DPDP Settings, Privacy Request (showing open ones), Personal Data Breach (showing unreported ones), Privacy Consent, this guide, and under **Know the data**: Personal Data Map (showing fields awaiting review), Processing Purpose (showing drafts), Data Processor and Personal Data Inventory; and under **Notice and consent**: Privacy Notice (showing drafts), Consent Record (showing consents in force) and Notice Campaign; and under **People's rights**: Data Principal, Family Member and the public privacy page; and under **Retention and erasure**: Retention Rule (showing those switched on), Erasure Batch (showing those waiting) and Erasure Log; and under **Security safeguards**: Safeguard Check, Field Protection, Access Review and Record Views.
 
 ## Setting up DPDP Settings
 
@@ -174,6 +174,31 @@ Every consent of yours ends at once. As the notice says, you can then no longer 
 
 For everyone else, such as customers, leads and job applicants, see the two sections above.
 
+## Children and employees' family members
+
+The company holds employees' family members' data, including children's names and ages. A child's data (anyone under 18) may be processed only with the verifiable consent of a parent, and never for tracking, behavioural monitoring or targeted advertising (section 9, Rule 10).
+
+**Recording a family member (HR, Data Protection Officer)**
+
+1. Open **DPDP → Family Member → New**.
+2. Choose the **Employee**, enter the family member's name, relationship and date of birth, and save.
+
+**Age** and **Under 18** are worked out from the date of birth, and again each day. **Consent** shows what is needed: **Needed from parent** for a child, **Needed from them** for an adult (a spouse or parent, or a child who has turned 18), **Given**, or **Withdrawn**. Please move what is now written in Employee → Family Background into Family Member records, so this data is covered by notices, requests, erasure and these checks.
+
+**Recording consent**
+
+1. Publish the privacy notice for Employee's Family Member first (see Privacy notices for everyone).
+2. On the family member, click **Record Consent**. A Consent Record opens, filled in: for a child, given by the employee as parent, with the parent's identity **already held (employee record)**, which Rule 10 accepts.
+3. Choose how it was given (for example a signed form, attached as evidence), and submit.
+
+If the parent's identity was checked another way, choose **DigiLocker or other virtual token** or **Identity document checked**, and give its reference. The family member then shows **Given**, and by whom. Withdrawing the Consent Record shows **Withdrawn**.
+
+The app refuses: a child's consent not given by a parent; a parent's consent without saying how their identity was checked; and any consent for a child to a purpose marked **Tracking, Monitoring or Targeted Advertising**. Such a purpose cannot even be saved if it covers people who may be children. The starting Sales enquiries and marketing purpose is marked this way.
+
+**When a child turns 18**
+
+The parent's consent no longer covers them: the family member shows **Needed from them**, and the Data Protection Officer gets a task to ask them for their own consent. The daily Safeguard Check fails while any child under 18 has no parent's consent in force.
+
 ## Requests from people
 
 People can ask to see, correct or erase their data, raise a grievance, or nominate someone to act for them if they die or cannot act (sections 11 to 14). Each request is answered within the days set in DPDP Settings, at most 90.
@@ -272,6 +297,7 @@ Each morning a Safeguard Check records whether the site keeps these safeguards; 
 | Dormant accounts | Every enabled user has signed in within 90 days |
 | Developer mode, server scripts | Both are off |
 | Views of sensitive records logged | Every record type with confirmed sensitive data logs who opens it |
+| Children's data has a parent's consent | Every family member under 18 has a parent's consent in force |
 
 When more checks fail than the day before, the DPO is notified. **Run Check Now** on the list runs it at once, for example after a fix.
 
@@ -370,5 +396,4 @@ The company must be able to prove notice and consent (section 6(10)); these reco
 
 ## Coming in later phases
 
-- **Phase 8**: parental consent for employees' children.
 - **Phases 9 and 10**: dashboards, registers, Consent Manager link, training and go-live before 13 May 2027.

@@ -36,7 +36,10 @@
   "is_sdf",
   "column_break_sdf",
   "sdf_notified_on",
-  "sdf_notification_reference"
+  "sdf_notification_reference",
+  "dpo_in_india",
+  "consent_manager_section",
+  "consent_manager_enabled"
  ],
  "fields": [
   {
@@ -244,12 +247,31 @@
    "fieldname": "sdf_notification_reference",
    "fieldtype": "Data",
    "label": "Notification Reference"
+  },
+  {
+   "fieldname": "dpo_in_india",
+   "fieldtype": "Check",
+   "label": "The Data Protection Officer Is Based in India",
+   "depends_on": "is_sdf",
+   "description": "And answers to the Board of Directors (section 10(2)(a))."
+  },
+  {
+   "fieldname": "consent_manager_section",
+   "fieldtype": "Section Break",
+   "collapsible": 1,
+   "label": "Consent Managers"
+  },
+  {
+   "fieldname": "consent_manager_enabled",
+   "fieldtype": "Check",
+   "label": "Accept Consent Through Consent Managers",
+   "description": "Lets the registered Consent Managers listed under Consent Manager give and withdraw consent for people (Rule 4)."
   }
  ],
  "index_web_pages_for_search": 0,
  "issingle": 1,
  "links": [],
- "modified": "2026-12-05 12:00:00.000000",
+ "modified": "2026-12-06 20:00:00.000000",
  "modified_by": "Administrator",
  "module": "Dpdpa",
  "name": "DPDP Settings",

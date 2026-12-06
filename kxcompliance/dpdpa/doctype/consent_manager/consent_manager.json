@@ -1,0 +1,120 @@
+{
+ "actions": [],
+ "autoname": "field:consent_manager_name",
+ "creation": "2026-12-06 20:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "consent_manager_name",
+  "registration_number",
+  "registered_on",
+  "column_break_cm",
+  "status",
+  "api_url",
+  "api_secret",
+  "notes_section",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "consent_manager_name",
+   "fieldtype": "Data",
+   "label": "Consent Manager",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "registration_number",
+   "fieldtype": "Data",
+   "label": "Board Registration Number",
+   "reqd": 1,
+   "description": "Only a Consent Manager registered with the Data Protection Board may act for people (Rule 4)."
+  },
+  {
+   "fieldname": "registered_on",
+   "fieldtype": "Date",
+   "label": "Registered On"
+  },
+  {
+   "fieldname": "column_break_cm",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Active\nSuspended",
+   "default": "Active",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "api_url",
+   "fieldtype": "Data",
+   "label": "Its Address for Notices",
+   "options": "URL",
+   "description": "Where withdrawals made here are reported to it. Must be https."
+  },
+  {
+   "fieldname": "api_secret",
+   "fieldtype": "Password",
+   "label": "Shared Secret",
+   "reqd": 1,
+   "description": "At least 32 characters, agreed with the Consent Manager. Every call either way is signed with it."
+  },
+  {
+   "fieldname": "notes_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-06 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Dpdpa",
+ "name": "Consent Manager",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "create": 1,
+   "write": 1,
+   "share": 1,
+   "role": "System Manager"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "create": 1,
+   "write": 1,
+   "share": 1,
+   "role": "Data Protection Officer"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "DPDP Auditor"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

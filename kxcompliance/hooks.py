@@ -180,6 +180,8 @@ scheduler_events = {
 		"kxcompliance.jobs.billing_monthly_drafts",
 		"kxcompliance.dpdpa.access_review.run_monthly",
 		"kxcompliance.dpdpa.breach.run_monthly",
+		"kxcompliance.dpdpa.governance.run_monthly",
+		"kxcompliance.dpdpa.sdf.run_monthly",
 	],
 }
 

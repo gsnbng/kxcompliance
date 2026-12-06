@@ -1,0 +1,22 @@
+{
+ "color": "Red",
+ "creation": "2026-12-06 18:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Number Card",
+ "document_type": "Personal Data Breach",
+ "dynamic_filters_json": "[]",
+ "filters_json": "[[\"Personal Data Breach\", \"status\", \"!=\", \"Reported\"]]",
+ "function": "Count",
+ "idx": 0,
+ "is_public": 1,
+ "is_standard": 1,
+ "label": "Breaches Not Fully Reported",
+ "modified": "2026-12-06 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Dpdpa",
+ "name": "Breaches Not Fully Reported",
+ "owner": "Administrator",
+ "show_percentage_stats": 0,
+ "stats_time_interval": "Daily",
+ "type": "Document Type"
+}

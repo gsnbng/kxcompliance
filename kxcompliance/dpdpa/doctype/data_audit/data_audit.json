@@ -1,0 +1,177 @@
+{
+ "actions": [],
+ "autoname": "format:AUD-{YYYY}-{##}",
+ "creation": "2026-12-06 20:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "status",
+  "period_from",
+  "period_to",
+  "column_break_audit",
+  "auditor_name",
+  "auditor_firm",
+  "independence_declared",
+  "due_by",
+  "scope_section",
+  "scope",
+  "report",
+  "significant_observations",
+  "completed_on",
+  "board_reported_on",
+  "findings_section",
+  "findings",
+  "open_findings"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Planned\nIn Progress\nCompleted\nReported to Board",
+   "default": "Planned",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "period_from",
+   "fieldtype": "Date",
+   "label": "Covers From",
+   "reqd": 1
+  },
+  {
+   "fieldname": "period_to",
+   "fieldtype": "Date",
+   "label": "Covers To",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_audit",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "auditor_name",
+   "fieldtype": "Data",
+   "label": "Independent Data Auditor",
+   "reqd": 1
+  },
+  {
+   "fieldname": "auditor_firm",
+   "fieldtype": "Data",
+   "label": "Firm"
+  },
+  {
+   "fieldname": "independence_declared",
+   "fieldtype": "Check",
+   "label": "Auditor Has Declared Independence",
+   "description": "The auditor has no role in the processing audited (section 10(2)(b))."
+  },
+  {
+   "fieldname": "due_by",
+   "fieldtype": "Date",
+   "label": "Next Due By",
+   "read_only": 1
+  },
+  {
+   "fieldname": "scope_section",
+   "fieldtype": "Section Break",
+   "label": "Scope and Report"
+  },
+  {
+   "fieldname": "scope",
+   "fieldtype": "Small Text",
+   "label": "Scope"
+  },
+  {
+   "fieldname": "report",
+   "fieldtype": "Attach",
+   "label": "Audit Report"
+  },
+  {
+   "fieldname": "significant_observations",
+   "fieldtype": "Small Text",
+   "label": "Significant Observations",
+   "description": "What the Board is told (Rule 13(2))."
+  },
+  {
+   "fieldname": "completed_on",
+   "fieldtype": "Date",
+   "label": "Completed On"
+  },
+  {
+   "fieldname": "board_reported_on",
+   "fieldtype": "Date",
+   "label": "Observations Sent to the Board On"
+  },
+  {
+   "fieldname": "findings_section",
+   "fieldtype": "Section Break",
+   "label": "Findings"
+  },
+  {
+   "fieldname": "findings",
+   "fieldtype": "Table",
+   "label": "Findings",
+   "options": "Data Audit Finding"
+  },
+  {
+   "fieldname": "open_findings",
+   "fieldtype": "Int",
+   "label": "Open Findings",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-06 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Dpdpa",
+ "name": "Data Audit",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "create": 1,
+   "write": 1,
+   "share": 1,
+   "role": "System Manager"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "create": 1,
+   "write": 1,
+   "share": 1,
+   "role": "Data Protection Officer"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "DPDP Auditor"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title",
+ "track_changes": 1
+}

@@ -279,7 +279,14 @@ def checks() -> list[dict]:
 		*check_developer_tools(),
 		check_view_logging(),
 		check_children(),
+		*sdf_checks(),
 	]
+
+
+def sdf_checks() -> list[dict]:
+	from kxcompliance.dpdpa import sdf
+
+	return sdf.checks()
 
 
 def run() -> str:

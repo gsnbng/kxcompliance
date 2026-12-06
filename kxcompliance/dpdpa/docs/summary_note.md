@@ -2,7 +2,7 @@
 
 *As of 5 December 2026*
 
-The Dpdpa module is the part of the KlyONIX Compliance app that runs the company's compliance with the Digital Personal Data Protection Act, 2023 and the DPDP Rules, 2025, whose duties become enforceable on **13 May 2027**. Phases 1 to 8 of 10 are installed and tested. Phase 1 set up the module, its four roles, DPDP Settings with the legal timelines, and this DPDP workspace. Phase 2 maps the company's personal data: which field of which record holds whose data, why, on what lawful ground, for how long, and which vendors receive it. Phase 3 tells people: privacy notices written from the map, a consent ledger for people with or without a login, one-click withdrawal by email link, and campaigns that send the notice to people whose data the company already holds. Phase 4 answers people: a public privacy page where anyone proves their email with a code and makes a request, one record per person linking all their ERP records, access summaries drafted from the map, corrections applied by stewards, nominations, and reminders at 60 and 80 days. Phase 5 erases data that is no longer needed: retention rules, a daily run that proposes records past their retention, a 48-hour notice to each person, erasure by the DPO following the data map, and a permanent erasure log. Phase 6 checks the security safeguards every day, hides sensitive fields from roles that do not need them, logs who opens protected records, and reviews access every quarter. Phase 7 responds to breaches: CERT-In, Board and 72-hour clocks with alerts, plain-language notices to the people affected, drafts of the Board's reports, and a quarterly drill. Phase 8 protects children: employees' family members recorded with their age, a parent's verifiable consent for each child, no tracking or targeted advertising of children, and a fresh consent when a child turns 18. They work alongside the app's existing privacy notice, privacy requests and breach log.
+The Dpdpa module is the part of the KlyONIX Compliance app that runs the company's compliance with the Digital Personal Data Protection Act, 2023 and the DPDP Rules, 2025, whose duties become enforceable on **13 May 2027**. Phases 1 to 9 of 10 are installed and tested. Phase 1 set up the module, its four roles, DPDP Settings with the legal timelines, and this DPDP workspace. Phase 2 maps the company's personal data: which field of which record holds whose data, why, on what lawful ground, for how long, and which vendors receive it. Phase 3 tells people: privacy notices written from the map, a consent ledger for people with or without a login, one-click withdrawal by email link, and campaigns that send the notice to people whose data the company already holds. Phase 4 answers people: a public privacy page where anyone proves their email with a code and makes a request, one record per person linking all their ERP records, access summaries drafted from the map, corrections applied by stewards, nominations, and reminders at 60 and 80 days. Phase 5 erases data that is no longer needed: retention rules, a daily run that proposes records past their retention, a 48-hour notice to each person, erasure by the DPO following the data map, and a permanent erasure log. Phase 6 checks the security safeguards every day, hides sensitive fields from roles that do not need them, logs who opens protected records, and reviews access every quarter. Phase 7 responds to breaches: CERT-In, Board and 72-hour clocks with alerts, plain-language notices to the people affected, drafts of the Board's reports, and a quarterly drill. Phase 8 protects children: employees' family members recorded with their age, a parent's verifiable consent for each child, no tracking or targeted advertising of children, and a fresh consent when a child turns 18. Phase 9 gives management the view: a dashboard, six registers, a monthly summary to the DPO, and DPDP duties in the compliance calendar. Two parts are switched on only where they apply, so the app serves any company: consent through registered Consent Managers, and the impact-assessment and audit pack of a Significant Data Fiduciary. They work alongside the app's existing privacy notice, privacy requests and breach log.
 
 ## What is available today
 
@@ -39,6 +39,11 @@ The Dpdpa module is the part of the KlyONIX Compliance app that runs the company
 | **Phase 7:** the Board's first intimation and detailed report drafted from the breach record; a breach drill planned each quarter | Personal Data Breach → Board; DPDP → Breach Drill | Data Protection Officer | Rule 7(2) |
 | **Phase 8:** Family Member — employees' children, spouses and parents with date of birth; age and under-18 worked out daily; consent needed shown for each | DPDP → Family Member | HR, Data Protection Officer | s.9 |
 | **Phase 8:** a parent's verifiable consent for each child, with how the parent's identity was checked (identity already held, DigiLocker token, or a document); no consent for a child to tracking or targeted advertising; a task to ask for their own consent when a child turns 18 | Family Member → Record Consent | HR, Data Protection Officer | s.9, Rule 10 |
+| **Phase 9:** DPDP dashboard of seven counts, and the six registers: inventory, consent, rights requests, breaches, processors and erasure | DPDP workspace; DPDP → Registers | DPO, auditors, managers | s.8(1), s.10 |
+| **Phase 9:** monthly management summary of what needs attention and last month's activity, emailed to the DPO and shown under This Month | Email; DPDP → This Month | Data Protection Officer | s.8 |
+| **Phase 9:** quarterly access review, quarterly breach drill and annual notice review available as obligations in the compliance calendar (switched off until added) | The app's obligation library | Compliance Manager | Rules 6, 7 |
+| **Consent Managers:** registered Consent Managers give, check and withdraw consent through signed calls; each consent becomes a Consent Record; withdrawals made here are reported to them; every call logged. Off until switched on | DPDP → Consent Manager | DPO, System Manager | s.6(7)–(9), Rule 4 |
+| **Significant Data Fiduciary pack:** yearly impact assessment drafted from the data map with risks rated before and after measures, algorithmic due diligence and data kept in India; yearly independent audit with findings tracked; observations to the Board; DPO in India; safeguard checks. Off unless notified | DPDP → Impact Assessment, Data Audit | Data Protection Officer | s.10, Rule 13 |
 | **Phase 3:** notice campaigns that email the notice to employees, customers, contacts, leads, suppliers, applicants or users, logging each delivery | DPDP → Notice Campaign | Data Protection Officer | s.5(2) |
 
 ## Decisions taken on 5 December 2026
@@ -52,15 +57,14 @@ The Dpdpa module is the part of the KlyONIX Compliance app that runs the company
 | Children's data | The company holds names and ages of employees' children; the employee, as parent, gives the verifiable consent |
 | Employee GPS check-ins | Purpose: where an employee is while on outstation duty; processed for employment under s.7(i) |
 | Data Protection Officer and grievance officer | Yet to decide |
-| Significant Data Fiduciary | Not notified, as far as known; the impact-assessment and audit pack stays switched off |
+| Significant Data Fiduciary | Not notified, as far as known; the impact-assessment and audit pack is built and stays switched off until notified |
 
 ## What comes next
 
-Two phases remain, each ending with a demonstration and sign-off before the next begins. Building finishes in April 2027, leaving May for training and a mock audit.
+One phase remains, each ending with a demonstration and sign-off before the next begins. Building finishes in April 2027, leaving May for training and a mock audit.
 
 | Phase | Weeks of build | What it delivers |
 | --- | --- | --- |
-| 9. Reports and Consent Manager | 2 | DPDP dashboard and registers, monthly summary, DPDP obligations in the compliance calendar |
 | 10. Hardening and go-live | 1, then May | Full test run, training, mock audit, go-live before 13 May 2027 |
 
 ## Open items for management
@@ -72,7 +76,7 @@ Two phases remain, each ending with a demonstration and sign-off before the next
 - Approve the 11 processing purposes, after checking each lawful ground and retention period. They were proposed from the Act and common Indian record-keeping laws.
 - List the vendors who receive personal data (payroll bureau, cloud host, courier, insurer, background-check agency and so on) and check their contracts.
 - Have HR move employees' children's names and dates of birth from Employee → Family Background into Family Member records, and record each parent's consent.
-- Choose whether to work with a registered Consent Manager; until then that part of Phase 9 waits.
+- Choose whether to work with a registered Consent Manager (Rule 4, in force since 13 November 2026); if so, set it up under DPDP → Consent Manager and switch it on in DPDP Settings.
 - Enter the published contact email in DPDP Settings: no notice can be published without it.
 - Once purposes are approved and their fields confirmed, have the DPO publish a notice for each kind of person, and decide which languages besides English are needed.
 - Check that the site sends email (Email Account) before sending a notice campaign; send the first one to a small group.
@@ -82,4 +86,5 @@ Two phases remain, each ending with a demonstration and sign-off before the next
 - Act on the first Safeguard Check: on this site it reports two-factor sign-in off, no lock-out after wrong passwords, a weak password policy, the Activity Log and Route History cleared after 90 days, unencrypted backups, and developer mode and 17 server scripts on (expected on a development site, not on the live one).
 - For each record type with sensitive data (Employee first), choose the roles that may see it and apply a Field Protection.
 - Agree who records a breach out of hours, and how the DPO is reached within the 6-hour CERT-In window; hold the first breach drill this quarter.
-- Sign off Phase 8 so Phase 9 can begin.
+- Add the three DPDP obligations to the company in the compliance app, so they appear in the compliance calendar.
+- Sign off Phase 9 so Phase 10 can begin.

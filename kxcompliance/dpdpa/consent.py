@@ -87,6 +87,9 @@ def record_withdrawal(doc):
 		}
 	)
 	raise_stop_tasks(doc)
+	from kxcompliance.dpdpa import consent_manager
+
+	consent_manager.on_withdrawal(doc)
 
 
 def raise_stop_tasks(doc) -> list[str]:

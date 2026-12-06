@@ -1,0 +1,116 @@
+{
+ "actions": [],
+ "creation": "2026-12-06 20:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "risk",
+  "processing_purpose",
+  "likelihood",
+  "impact",
+  "rating",
+  "measures",
+  "residual_likelihood",
+  "residual_impact",
+  "residual_rating",
+  "owner_user",
+  "found_by"
+ ],
+ "fields": [
+  {
+   "fieldname": "risk",
+   "fieldtype": "Small Text",
+   "label": "Risk to People",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "processing_purpose",
+   "fieldtype": "Link",
+   "label": "Purpose",
+   "options": "Processing Purpose",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "likelihood",
+   "fieldtype": "Select",
+   "label": "Likelihood",
+   "options": "\nLow\nMedium\nHigh",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "impact",
+   "fieldtype": "Select",
+   "label": "Impact",
+   "options": "\nLow\nMedium\nHigh",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "rating",
+   "fieldtype": "Select",
+   "label": "Rating",
+   "options": "\nLow\nMedium\nHigh",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "measures",
+   "fieldtype": "Small Text",
+   "label": "Measures",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "residual_likelihood",
+   "fieldtype": "Select",
+   "label": "Likelihood After",
+   "options": "\nLow\nMedium\nHigh"
+  },
+  {
+   "fieldname": "residual_impact",
+   "fieldtype": "Select",
+   "label": "Impact After",
+   "options": "\nLow\nMedium\nHigh"
+  },
+  {
+   "fieldname": "residual_rating",
+   "fieldtype": "Select",
+   "label": "Rating After",
+   "options": "\nLow\nMedium\nHigh",
+   "read_only": 1
+  },
+  {
+   "fieldname": "owner_user",
+   "fieldtype": "Link",
+   "label": "Owner",
+   "options": "User"
+  },
+  {
+   "fieldname": "found_by",
+   "fieldtype": "Select",
+   "label": "Found By",
+   "options": "Added by hand\nData map",
+   "default": "Added by hand",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-06 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Dpdpa",
+ "name": "DPIA Risk",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

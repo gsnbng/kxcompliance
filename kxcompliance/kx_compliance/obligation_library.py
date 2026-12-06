@@ -669,6 +669,56 @@ LIBRARY = [
 	),
 ]
 
+# The Dpdpa module's recurring duties (DPDP Act 2023, DPDP Rules 2025). Off by default: they are
+# the company's own practices rather than filings, so a manager adds them where wanted.
+DPDP = "Internal: Data Protection Officer"
+LIBRARY += [
+	obligation(
+		"DPDP Quarterly Access Review",
+		"DPDP Act",
+		"Access review",
+		"Quarterly",
+		1,
+		30,
+		default=0,
+		authority=DPDP,
+		source="DPDP Rules 2025, Rule 6: control of access and periodic review; the Access Review in Desk → DPDP",
+	),
+	obligation(
+		"DPDP Quarterly Breach Drill",
+		"DPDP Act",
+		"Breach drill",
+		"Quarterly",
+		0,
+		28,
+		default=0,
+		authority=DPDP,
+		source="DPDP Act s.8(5) and (6), Rule 7: readiness to report within 6 and 72 hours; the Breach Drill in Desk → DPDP",
+	),
+	obligation(
+		"DPDP Annual Privacy Notice Review",
+		"DPDP Act",
+		"Privacy notice review",
+		"Yearly",
+		1,
+		30,
+		default=0,
+		authority=DPDP,
+		source="DPDP Act s.5, Rule 3: notices kept true to the purposes and data actually processed",
+	),
+	obligation(
+		"DPDP Annual Impact Assessment and Audit (Significant Data Fiduciary)",
+		"DPDP Act",
+		"DPIA and data audit",
+		"Yearly",
+		6,
+		30,
+		default=0,
+		authority="Data Protection Board of India",
+		source="DPDP Act s.10(2); Rule 13: once every twelve months, only for a notified Significant Data Fiduciary",
+	),
+]
+
 CLIENT_OWNED_FIELDS = ("is_active",)
 
 

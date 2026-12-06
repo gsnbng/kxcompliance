@@ -24,6 +24,10 @@ def get_guide(name: str) -> str:
 	# Checked here rather than with frappe.only_for, which lets everyone through in tests.
 	if set(READERS).isdisjoint(frappe.get_roles()):
 		raise frappe.PermissionError(_("The DPDP guide is for the DPDP roles and compliance managers."))
+	if name == "status":
+		from kxcompliance.dpdpa.governance import status_html
+
+		return status_html()
 	if name not in GUIDES:
 		frappe.throw(_("There is no DPDP guide called {0}.").format(name))
 	return md_to_html((DOCS / GUIDES[name]).read_text(encoding="utf-8"))

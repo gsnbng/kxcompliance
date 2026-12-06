@@ -28,6 +28,8 @@
   "guardian_verification_ref",
   "ip_address",
   "send_confirmation",
+  "consent_manager",
+  "consent_artefact_id",
   "withdrawal_section",
   "withdrawn_on",
   "withdrawal_method",
@@ -198,6 +200,21 @@
    "description": "On submit, emails the person what they agreed to, with a link to withdraw."
   },
   {
+   "fieldname": "consent_manager",
+   "fieldtype": "Link",
+   "label": "Through Consent Manager",
+   "options": "Consent Manager",
+   "read_only": 1
+  },
+  {
+   "fieldname": "consent_artefact_id",
+   "fieldtype": "Data",
+   "label": "Consent Artefact",
+   "read_only": 1,
+   "search_index": 1,
+   "no_copy": 1
+  },
+  {
    "fieldname": "withdrawal_section",
    "fieldtype": "Section Break",
    "depends_on": "eval:doc.docstatus==2",
@@ -252,7 +269,7 @@
  "index_web_pages_for_search": 0,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-12-06 16:00:00.000000",
+ "modified": "2026-12-06 20:00:00.000000",
  "modified_by": "Administrator",
  "module": "Dpdpa",
  "name": "Consent Record",

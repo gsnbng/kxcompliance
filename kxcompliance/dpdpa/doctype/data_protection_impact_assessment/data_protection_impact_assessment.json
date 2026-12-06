@@ -1,0 +1,202 @@
+{
+ "actions": [],
+ "autoname": "format:DPIA-{YYYY}-{##}",
+ "creation": "2026-12-06 20:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "status",
+  "period_from",
+  "period_to",
+  "column_break_dpia",
+  "due_by",
+  "approved_by",
+  "approved_on",
+  "board_reported_on",
+  "scope_section",
+  "purposes",
+  "processing_description",
+  "necessity",
+  "risks_section",
+  "risks",
+  "rule13_section",
+  "algorithmic_due_diligence",
+  "localisation",
+  "conclusion_section",
+  "significant_observations",
+  "conclusion"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nApproved\nReported to Board",
+   "default": "Draft",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "period_from",
+   "fieldtype": "Date",
+   "label": "Covers From",
+   "reqd": 1
+  },
+  {
+   "fieldname": "period_to",
+   "fieldtype": "Date",
+   "label": "Covers To",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_dpia",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "due_by",
+   "fieldtype": "Date",
+   "label": "Next Due By",
+   "read_only": 1,
+   "description": "Twelve months after this one covers to (Rule 13(1))."
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "label": "Approved By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "approved_on",
+   "fieldtype": "Datetime",
+   "label": "Approved On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "board_reported_on",
+   "fieldtype": "Date",
+   "label": "Observations Sent to the Board On"
+  },
+  {
+   "fieldname": "scope_section",
+   "fieldtype": "Section Break",
+   "label": "What Is Assessed"
+  },
+  {
+   "fieldname": "purposes",
+   "fieldtype": "Table MultiSelect",
+   "label": "Purposes",
+   "options": "DPIA Purpose"
+  },
+  {
+   "fieldname": "processing_description",
+   "fieldtype": "Text Editor",
+   "label": "Description of the Processing",
+   "description": "What personal data, whose, how it flows, and who receives it (section 10(2)(c))."
+  },
+  {
+   "fieldname": "necessity",
+   "fieldtype": "Small Text",
+   "label": "Why It Is Necessary and Proportionate"
+  },
+  {
+   "fieldname": "risks_section",
+   "fieldtype": "Section Break",
+   "description": "Rated Low, Medium or High from likelihood and impact; again after the measures.",
+   "label": "Risks to People's Rights"
+  },
+  {
+   "fieldname": "risks",
+   "fieldtype": "Table",
+   "label": "Risks",
+   "options": "DPIA Risk"
+  },
+  {
+   "fieldname": "rule13_section",
+   "fieldtype": "Section Break",
+   "label": "Rule 13"
+  },
+  {
+   "fieldname": "algorithmic_due_diligence",
+   "fieldtype": "Small Text",
+   "label": "Algorithmic Software Checked",
+   "description": "The algorithms and software used to process personal data, and why they are not likely to put people's rights at risk (Rule 13(3))."
+  },
+  {
+   "fieldname": "localisation",
+   "fieldtype": "Small Text",
+   "label": "Data Kept in India",
+   "description": "Personal data and traffic data the government has specified to stay in India, and how that is ensured (Rule 13(4))."
+  },
+  {
+   "fieldname": "conclusion_section",
+   "fieldtype": "Section Break",
+   "label": "Conclusion"
+  },
+  {
+   "fieldname": "significant_observations",
+   "fieldtype": "Small Text",
+   "label": "Significant Observations",
+   "description": "What the Board is told (Rule 13(2))."
+  },
+  {
+   "fieldname": "conclusion",
+   "fieldtype": "Small Text",
+   "label": "Conclusion"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-06 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Dpdpa",
+ "name": "Data Protection Impact Assessment",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "create": 1,
+   "write": 1,
+   "share": 1,
+   "role": "System Manager"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "create": 1,
+   "write": 1,
+   "share": 1,
+   "role": "Data Protection Officer"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "DPDP Auditor"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title",
+ "track_changes": 1
+}

@@ -1,6 +1,6 @@
 # Dpdpa Module — User Manual
 
-How to set up and use the DPDP features of the KlyONIX Compliance app, as they stand after Phase 8 (6 December 2026).
+How to set up and use the DPDP features of the KlyONIX Compliance app, as they stand after Phase 9 (6 December 2026).
 
 ## Who this manual is for
 
@@ -369,6 +369,67 @@ The company must be able to prove notice and consent (section 6(10)); these reco
 
 **One step for the System Manager now.** Frappe keeps sign-in records (Activity Log) for only 90 days by default, below the one year the Rules require. In Desk, open **Log Settings** and set Activity Log and Route History to at least 365 days. Access Log is not cleared unless someone adds it there; if it is added, give it at least 365 days too. Phase 6 checks this every day.
 
+## Dashboard, registers and the monthly summary
+
+**The dashboard.** The top of the DPDP workspace shows seven counts: open and overdue privacy requests, breaches not fully reported, consents in force, fields awaiting review, children without a parent's consent, and erasures waiting. Click one to see the records.
+
+**This Month.** **DPDP → This Month** (on the guide page) shows what needs attention now, from a missing DPO or contact email to overdue requests, failing safeguards and processors with contract gaps, and what happened last month. The same summary is emailed to the Data Protection Officer on the first of each month (to the System Managers until a DPO is appointed).
+
+**The six registers** (**DPDP → Registers**), each filterable by date and exportable for an auditor or the Board:
+
+| Register | What it records |
+| --- | --- |
+| Personal Data Inventory | Every personal-data field, with whose data, purpose, lawful ground, retention and who receives it |
+| Consent Register | Every consent: who, for what purpose, which notice version, how and by whom given, and whether withdrawn |
+| Rights Request Register | Every request: when received and due, when answered, days taken, whether on time, reminders and escalations |
+| Breach Register | Every breach: CERT-In within 6 hours, the Board's first intimation and the 72-hour report on time or not, people told |
+| Processor Register | Every vendor: purposes, data shared, where it is stored, contract and its gaps |
+| Erasure Register | Every erasure batch: why, how many records erased, kept or failed, and when |
+
+**The compliance calendar.** The app's obligation library now has four DPDP entries, switched off: Quarterly Access Review, Quarterly Breach Drill, Annual Privacy Notice Review, and the Annual Impact Assessment and Audit (only for a Significant Data Fiduciary). A Compliance Manager adds the first three to the company in the app, so each appears in the compliance calendar with its due date, reminders and proof of completion.
+
+## Consent through a Consent Manager
+
+A person may give, review and withdraw consent through a Consent Manager registered with the Data Protection Board (section 6(7) to (9), Rule 4). This is switched off until the company agrees to work with one.
+
+**Setting it up (Data Protection Officer, System Manager)**
+
+1. Agree a shared secret with the Consent Manager (at least 32 characters), and their address for notices (https).
+2. Open **DPDP → Consent Manager → New**: enter its name, Board registration number, address and the secret.
+3. In **DPDP Settings → Consent Managers**, tick **Accept Consent Through Consent Managers**.
+4. Give the Consent Manager the technical details below.
+
+Each consent it sends becomes a Consent Record (How It Was Given: **Consent Manager**) against the notice in force, with its artefact reference; it cannot be edited, as with any consent. If the person withdraws it here instead (the email link, or staff), the Consent Manager is told automatically. Every call either way is in **DPDP → Consent Manager Log**. To stop working with one, set its Status to **Suspended**.
+
+**For the Consent Manager's technical team**
+
+Every call is an HTTPS POST with a JSON body to `https://<site>/api/method/kxcompliance.dpdpa.consent_manager.<endpoint>`, with three headers:
+
+| Header | Value |
+| --- | --- |
+| X-Consent-Manager | Its name, exactly as set up here |
+| X-Consent-Manager-Timestamp | The Unix time of the call; more than five minutes off is refused |
+| X-Consent-Manager-Signature | Hex HMAC-SHA256 of `<timestamp>.<body>`, keyed with the shared secret |
+
+| Endpoint | Body | Answer |
+| --- | --- | --- |
+| published_notices | `{}` | The notices in force: their address, version, fingerprint, and each purpose needing consent with its data and retention |
+| give_consent | `artefact_id`, `principal_name`, `principal_type`, `purpose`; optionally `email`, `given_on`, `language`; for a child `given_by` = "Parent or guardian", `guardian_name`, `guardian_verification_ref` | The consent record and status; the same artefact again returns the first |
+| withdraw_consent | `artefact_id`, optionally `reason` | The status, now Withdrawn |
+| consent_status | `artefact_id` | Status, when given, when withdrawn |
+
+A withdrawal made at the company is sent to `<its address>/consent-withdrawn` as `{artefact_id, withdrawn_on, how, fiduciary}`, signed the same way with headers X-Data-Fiduciary, X-Data-Fiduciary-Timestamp and X-Data-Fiduciary-Signature.
+
+## If the company is a Significant Data Fiduciary
+
+The government may notify a company as a Significant Data Fiduciary (section 10). It then has more duties (Rule 13), which the app supports once **Notified as a Significant Data Fiduciary** is ticked in DPDP Settings with the date and reference.
+
+- **Data Protection Officer**: appointed, based in India and answering to the Board of Directors. Tick **The Data Protection Officer Is Based in India**.
+- **Impact assessment every twelve months** (**DPDP → Impact Assessment**). A draft is made two months before one falls due. Click **Fill From the Data Map**: it lists the purposes, describes the processing, and adds a risk for each kind of sensitive data held, children's data, data stored outside India, a processor's contract gaps, data with no retention period, and each safeguard failing. Rate each risk's likelihood and impact (the rating follows), record the measures and rate it again after them. Fill in Algorithmic Software Checked (Rule 13(3)), Data Kept in India (Rule 13(4)), Significant Observations and Conclusion, then **Approve**: it can no longer change. Enter when the observations were sent to the Board.
+- **Independent data audit every twelve months** (**DPDP → Data Audit**). A planned audit is made two months ahead. Name the auditor, record their declaration of independence, attach the report, list the findings and close each when fixed; mark it Completed, then enter when the observations were sent to the Board.
+
+The daily Safeguard Check fails while the DPO is not confirmed, or the assessment or audit is overdue; This Month shows them, with any open audit findings.
+
 ## Messages you may see
 
 | Message | What it means | What to do |
@@ -396,4 +457,5 @@ The company must be able to prove notice and consent (section 6(10)); these reco
 
 ## Coming in later phases
 
-- **Phases 9 and 10**: dashboards, registers, Consent Manager link, training and go-live before 13 May 2027.
+- **Phase 10**: a full test run, training for stewards and grievance officers, a mock audit, and go-live before 13 May 2027.
+

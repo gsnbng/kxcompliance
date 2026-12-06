@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"id\": \"hdr\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">DPDP Act compliance</span>\", \"col\": 12}}, {\"id\": \"hdr-guide\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\">Guides</span>\", \"col\": 12}}, {\"id\": \"sc-summary\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Summary Note\", \"col\": 3}}, {\"id\": \"sc-manual\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"User Manual\", \"col\": 3}}, {\"id\": \"sp-guide\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"sc-settings\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"DPDP Settings\", \"col\": 3}}, {\"id\": \"sc-requests\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Privacy Request\", \"col\": 3}}, {\"id\": \"sc-breaches\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Personal Data Breach\", \"col\": 3}}, {\"id\": \"sc-consents\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Privacy Consent\", \"col\": 3}}, {\"id\": \"sc-drills\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Breach Drill\", \"col\": 3}}, {\"id\": \"sp0\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"hdr-data\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\">Know the data</span>\", \"col\": 12}}, {\"id\": \"sc-fields\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Personal Data Map\", \"col\": 3}}, {\"id\": \"sc-purposes\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Processing Purpose\", \"col\": 3}}, {\"id\": \"sc-processors\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Data Processor\", \"col\": 3}}, {\"id\": \"sc-inventory\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Personal Data Inventory\", \"col\": 3}}, {\"id\": \"sp-data\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"hdr-consent\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\">Notice and consent</span>\", \"col\": 12}}, {\"id\": \"sc-notices\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Privacy Notice\", \"col\": 3}}, {\"id\": \"sc-consent-records\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Consent Record\", \"col\": 3}}, {\"id\": \"sc-campaigns\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Notice Campaign\", \"col\": 3}}, {\"id\": \"sp-consent\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"hdr-rights\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\">People's rights</span>\", \"col\": 12}}, {\"id\": \"sc-principals\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Data Principal\", \"col\": 3}}, {\"id\": \"sc-family\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Family Member\", \"col\": 3}}, {\"id\": \"sc-privacy-page\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Public Privacy Page\", \"col\": 3}}, {\"id\": \"sp-rights\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"hdr-erasure\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\">Retention and erasure</span>\", \"col\": 12}}, {\"id\": \"sc-retention\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Retention Rule\", \"col\": 3}}, {\"id\": \"sc-erasure\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Erasure Batch\", \"col\": 3}}, {\"id\": \"sc-erasure-log\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Erasure Log\", \"col\": 3}}, {\"id\": \"sp-erasure\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"hdr-security\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\">Security safeguards</span>\", \"col\": 12}}, {\"id\": \"sc-safeguards\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Safeguard Check\", \"col\": 3}}, {\"id\": \"sc-protection\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Field Protection\", \"col\": 3}}, {\"id\": \"sc-access-review\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Access Review\", \"col\": 3}}, {\"id\": \"sc-view-log\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Record Views\", \"col\": 3}}, {\"id\": \"sp-security\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"card-setup\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}, {\"id\": \"card-people\", \"type\": \"card\", \"data\": {\"card_name\": \"Requests and Consent\", \"col\": 4}}, {\"id\": \"card-breach\", \"type\": \"card\", \"data\": {\"card_name\": \"Breaches\", \"col\": 4}}, {\"id\": \"card-data\", \"type\": \"card\", \"data\": {\"card_name\": \"Know the Data\", \"col\": 4}}, {\"id\": \"card-consent\", \"type\": \"card\", \"data\": {\"card_name\": \"Notice and Consent\", \"col\": 4}}]",
+ "content": "[{\"id\": \"hdr\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">DPDP Act compliance</span>\", \"col\": 12}}, {\"id\": \"nc-open_privacy_requests\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Open Privacy Requests\", \"col\": 3}}, {\"id\": \"nc-overdue_privacy_requests\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Overdue Privacy Requests\", \"col\": 3}}, {\"id\": \"nc-breaches_not_fully_reported\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Breaches Not Fully Reported\", \"col\": 3}}, {\"id\": \"nc-consents_in_force\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Consents in Force\", \"col\": 3}}, {\"id\": \"nc-fields_awaiting_review\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Fields Awaiting Review\", \"col\": 3}}, {\"id\": \"nc-children_without_consent\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Children Without Consent\", \"col\": 3}}, {\"id\": \"nc-erasures_waiting\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Erasures Waiting\", \"col\": 3}}, {\"id\": \"sp-cards\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"hdr-guide\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\">Guides</span>\", \"col\": 12}}, {\"id\": \"sc-summary\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Summary Note\", \"col\": 3}}, {\"id\": \"sc-manual\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"User Manual\", \"col\": 3}}, {\"id\": \"sc-status\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"This Month\", \"col\": 3}}, {\"id\": \"sp-guide\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"sc-settings\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"DPDP Settings\", \"col\": 3}}, {\"id\": \"sc-requests\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Privacy Request\", \"col\": 3}}, {\"id\": \"sc-breaches\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Personal Data Breach\", \"col\": 3}}, {\"id\": \"sc-consents\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Privacy Consent\", \"col\": 3}}, {\"id\": \"sc-drills\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Breach Drill\", \"col\": 3}}, {\"id\": \"sp0\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"hdr-data\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\">Know the data</span>\", \"col\": 12}}, {\"id\": \"sc-fields\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Personal Data Map\", \"col\": 3}}, {\"id\": \"sc-purposes\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Processing Purpose\", \"col\": 3}}, {\"id\": \"sc-processors\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Data Processor\", \"col\": 3}}, {\"id\": \"sc-inventory\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Personal Data Inventory\", \"col\": 3}}, {\"id\": \"sp-data\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"hdr-consent\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\">Notice and consent</span>\", \"col\": 12}}, {\"id\": \"sc-notices\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Privacy Notice\", \"col\": 3}}, {\"id\": \"sc-consent-records\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Consent Record\", \"col\": 3}}, {\"id\": \"sc-campaigns\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Notice Campaign\", \"col\": 3}}, {\"id\": \"sp-consent\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"hdr-rights\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\">People's rights</span>\", \"col\": 12}}, {\"id\": \"sc-principals\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Data Principal\", \"col\": 3}}, {\"id\": \"sc-family\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Family Member\", \"col\": 3}}, {\"id\": \"sc-privacy-page\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Public Privacy Page\", \"col\": 3}}, {\"id\": \"sp-rights\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"hdr-erasure\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\">Retention and erasure</span>\", \"col\": 12}}, {\"id\": \"sc-retention\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Retention Rule\", \"col\": 3}}, {\"id\": \"sc-erasure\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Erasure Batch\", \"col\": 3}}, {\"id\": \"sc-erasure-log\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Erasure Log\", \"col\": 3}}, {\"id\": \"sp-erasure\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"hdr-security\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\">Security safeguards</span>\", \"col\": 12}}, {\"id\": \"sc-safeguards\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Safeguard Check\", \"col\": 3}}, {\"id\": \"sc-protection\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Field Protection\", \"col\": 3}}, {\"id\": \"sc-access-review\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Access Review\", \"col\": 3}}, {\"id\": \"sc-view-log\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Record Views\", \"col\": 3}}, {\"id\": \"sp-security\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"hdr-more\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\">Consent Managers and Significant Data Fiduciaries</span>\", \"col\": 12}}, {\"id\": \"sc-cm\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Consent Manager\", \"col\": 3}}, {\"id\": \"sc-cm-log\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Consent Manager Log\", \"col\": 3}}, {\"id\": \"sc-dpia\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Impact Assessment\", \"col\": 3}}, {\"id\": \"sc-audit\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Data Audit\", \"col\": 3}}, {\"id\": \"sp-more\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"card-setup\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}, {\"id\": \"card-people\", \"type\": \"card\", \"data\": {\"card_name\": \"Requests and Consent\", \"col\": 4}}, {\"id\": \"card-breach\", \"type\": \"card\", \"data\": {\"card_name\": \"Breaches\", \"col\": 4}}, {\"id\": \"card-data\", \"type\": \"card\", \"data\": {\"card_name\": \"Know the Data\", \"col\": 4}}, {\"id\": \"card-consent\", \"type\": \"card\", \"data\": {\"card_name\": \"Notice and Consent\", \"col\": 4}}, {\"id\": \"card-registers\", \"type\": \"card\", \"data\": {\"card_name\": \"Registers\", \"col\": 4}}]",
  "creation": "2026-12-05 12:00:00.000000",
  "custom_blocks": [],
  "docstatus": 0,
@@ -237,13 +237,111 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Registers",
+   "link_count": 6,
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Personal Data Inventory",
+   "link_count": 0,
+   "link_to": "Personal Data Inventory",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Consent Register",
+   "link_count": 0,
+   "link_to": "Consent Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Rights Request Register",
+   "link_count": 0,
+   "link_to": "Rights Request Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Breach Register",
+   "link_count": 0,
+   "link_to": "Breach Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Processor Register",
+   "link_count": 0,
+   "link_to": "Processor Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Erasure Register",
+   "link_count": 0,
+   "link_to": "Erasure Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
   }
  ],
- "modified": "2026-12-06 16:00:00.000000",
+ "modified": "2026-12-06 20:00:00.000000",
  "modified_by": "Administrator",
  "module": "Dpdpa",
  "name": "DPDP",
- "number_cards": [],
+ "number_cards": [
+  {
+   "label": "Open Privacy Requests",
+   "number_card_name": "Open Privacy Requests"
+  },
+  {
+   "label": "Overdue Privacy Requests",
+   "number_card_name": "Overdue Privacy Requests"
+  },
+  {
+   "label": "Breaches Not Fully Reported",
+   "number_card_name": "Breaches Not Fully Reported"
+  },
+  {
+   "label": "Consents in Force",
+   "number_card_name": "Consents in Force"
+  },
+  {
+   "label": "Fields Awaiting Review",
+   "number_card_name": "Fields Awaiting Review"
+  },
+  {
+   "label": "Children Without Consent",
+   "number_card_name": "Children Without Consent"
+  },
+  {
+   "label": "Erasures Waiting",
+   "number_card_name": "Erasures Waiting"
+  }
+ ],
  "owner": "Administrator",
  "parent_page": "",
  "public": 1,
@@ -444,6 +542,42 @@
    "label": "Family Member",
    "link_to": "Family Member",
    "stats_filter": "[[\"Family Member\",\"consent_status\",\"in\",[\"Needed from parent\",\"Needed from them\"]]]",
+   "type": "DocType"
+  },
+  {
+   "color": "Cyan",
+   "label": "This Month",
+   "type": "URL",
+   "url": "/app/dpdp-guide/status"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "label": "Consent Manager",
+   "link_to": "Consent Manager",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Consent Manager Log",
+   "link_to": "Consent Manager Log",
+   "type": "DocType"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "List",
+   "label": "Impact Assessment",
+   "link_to": "Data Protection Impact Assessment",
+   "stats_filter": "[[\"Data Protection Impact Assessment\",\"status\",\"=\",\"Draft\"]]",
+   "type": "DocType"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "List",
+   "label": "Data Audit",
+   "link_to": "Data Audit",
+   "stats_filter": "[[\"Data Audit\",\"status\",\"in\",[\"Planned\",\"In Progress\"]]]",
    "type": "DocType"
   }
  ],

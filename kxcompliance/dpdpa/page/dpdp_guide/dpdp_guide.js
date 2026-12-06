@@ -8,6 +8,7 @@
 const DPDP_GUIDES = {
 	summary: __("Summary Note"),
 	manual: __("User Manual"),
+	status: __("This Month"),
 };
 
 frappe.pages["dpdp-guide"].on_page_load = function (wrapper) {

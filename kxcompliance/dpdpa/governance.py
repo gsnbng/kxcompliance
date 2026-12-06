@@ -105,6 +105,9 @@ def attention() -> list[tuple[str, int, str]]:
 	from kxcompliance.dpdpa import sdf
 
 	items += sdf.attention()
+	from kxcompliance.dpdpa import readiness
+
+	items.append((_("Go-live gaps"), readiness.gaps(), _("DPDP → Go-Live Readiness")))
 	return [item for item in items if item[1]]
 
 

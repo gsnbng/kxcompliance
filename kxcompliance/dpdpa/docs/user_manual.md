@@ -1,6 +1,6 @@
 # Dpdpa Module — User Manual
 
-How to set up and use the DPDP features of the KlyONIX Compliance app, as they stand after Phase 9 (6 December 2026).
+How to set up and use the DPDP features of the KlyONIX Compliance app, as built (6 December 2026).
 
 ## Who this manual is for
 
@@ -455,7 +455,13 @@ The daily Safeguard Check fails while the DPO is not confirmed, or the assessmen
 | "The notice period ends at …. Erase the batch after that." | Erase was clicked too early | Wait until Erase After |
 | "Nothing in … will be erased yet …" | A rule was switched on with no erasable field | Approve the purpose, set its period, and check the fields' erasure actions |
 
-## Coming in later phases
+## Going live
 
-- **Phase 10**: a full test run, training for stewards and grievance officers, a mock audit, and go-live before 13 May 2027.
+Everything in this manual is built. What remains is the company's own work before 13 May 2027:
 
+- **Go-Live Readiness** (on the DPDP Guide page) lists every condition, worked out from the records: Ready, Gap or Not applicable, with where to act. This Month shows how many gaps remain.
+- **Training** gives each role its duties and exercises to do on a practice copy of the site.
+- **Mock Audit** is the script for rehearsing a Board inquiry or audit.
+- **Going Live** is the runbook: rehearsal on a copy of the live site, the move, and how to go back.
+
+Record the dates of training, the mock audit and going live in **DPDP Settings → Go-Live**.

@@ -9,6 +9,10 @@ const DPDP_GUIDES = {
 	summary: __("Summary Note"),
 	manual: __("User Manual"),
 	status: __("This Month"),
+	readiness: __("Go-Live Readiness"),
+	training: __("Training"),
+	audit: __("Mock Audit"),
+	golive: __("Going Live"),
 };
 
 frappe.pages["dpdp-guide"].on_page_load = function (wrapper) {

@@ -39,7 +39,12 @@
   "sdf_notification_reference",
   "dpo_in_india",
   "consent_manager_section",
-  "consent_manager_enabled"
+  "consent_manager_enabled",
+  "go_live_section",
+  "training_completed_on",
+  "mock_audit_on",
+  "column_break_go_live",
+  "go_live_on"
  ],
  "fields": [
   {
@@ -266,12 +271,40 @@
    "fieldtype": "Check",
    "label": "Accept Consent Through Consent Managers",
    "description": "Lets the registered Consent Managers listed under Consent Manager give and withdraw consent for people (Rule 4)."
+  },
+  {
+   "fieldname": "go_live_section",
+   "fieldtype": "Section Break",
+   "label": "Go-Live",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "training_completed_on",
+   "fieldtype": "Date",
+   "label": "Training Completed On",
+   "description": "When the Data Protection Officer, grievance officer, Data Stewards and HR finished their DPDP training."
+  },
+  {
+   "fieldname": "mock_audit_on",
+   "fieldtype": "Date",
+   "label": "Mock Audit Held On",
+   "description": "When a rehearsal of a Board inquiry or audit was held, using the mock audit script."
+  },
+  {
+   "fieldname": "column_break_go_live",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "go_live_on",
+   "fieldtype": "Date",
+   "label": "Went Live On",
+   "description": "When the DPDP processes started running for real, before 13 May 2027."
   }
  ],
  "index_web_pages_for_search": 0,
  "issingle": 1,
  "links": [],
- "modified": "2026-12-06 20:00:00.000000",
+ "modified": "2026-12-06 22:00:00.000000",
  "modified_by": "Administrator",
  "module": "Dpdpa",
  "name": "DPDP Settings",
